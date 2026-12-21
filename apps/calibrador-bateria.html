@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Calibrador de Bateria — F-TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --panel:#141416; --panel2:#1b1b1e; --line:#2b2b2f;
+    --text:#f5f3f0; --muted:#b8b3ad; --faint:#8a8580;
+    --red:#e10600; --red2:#ff2a1f; --red-soft:rgba(225,6,0,.14);
+    --green:#2fd66f; --amber:#ffb020;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,a{-webkit-tap-highlight-color:transparent}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(560px 320px at 88% -10%, rgba(225,6,0,.34), transparent 62%),
+      radial-gradient(420px 260px at -10% 110%, rgba(225,6,0,.16), transparent 60%),
+      linear-gradient(180deg,#101012,#0a0a0b);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:5px;
+    background:repeating-linear-gradient(-45deg,var(--red) 0 18px,#0a0a0b 18px 36px);
+    opacity:.85;
+  }
+  .hero-inner{padding:34px 0 44px;display:grid;gap:30px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:14px}
+  .brand .mark{
+    width:42px;height:42px;border-radius:11px;background:var(--red);color:#fff;
+    display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;
+    font-size:26px;font-weight:800;box-shadow:0 8px 24px rgba(225,6,0,.45);
+  }
+  .brand small{display:block;letter-spacing:.22em;color:var(--muted);font-weight:600;font-size:11px}
+  h1{
+    font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(44px,11vw,84px);line-height:.95;margin:18px 0 14px;letter-spacing:.01em;
+  }
+  h1 .red{color:var(--red2)}
+  .lede{font-size:19px;color:var(--muted);max-width:34em;margin:0}
+  .lede strong{color:var(--text)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:13px 24px;border-radius:14px;border:1px solid transparent;
+    font-weight:800;font-size:17px;text-decoration:none;transition:transform .12s ease,background .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 28px rgba(225,6,0,.35)}
+  .btn-red:hover{background:var(--red2)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#4a4a50}
+
+  /* battery gauge */
+  .gauge-card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+  }
+  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .gauge-head h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin:0;color:var(--muted)}
+  .charge-state{font-weight:700;font-size:15px;color:var(--amber)}
+  .charge-state.on{color:var(--green)}
+  .battery{margin:20px 4px 6px;display:flex;align-items:center}
+  .battery-shell{
+    flex:1;height:74px;border:3px solid #4a4a50;border-radius:16px;padding:6px;position:relative;background:#0d0d0f;
+  }
+  .battery-fill{
+    height:100%;width:0%;border-radius:9px;
+    background:linear-gradient(90deg,#8f0400,var(--red) 55%,var(--red2));
+    transition:width .8s ease;position:relative;overflow:hidden;
+  }
+  .battery-fill::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(-55deg,rgba(255,255,255,.14) 0 10px,transparent 10px 22px);
+  }
+  .battery-fill.good{background:linear-gradient(90deg,#128a43,var(--green))}
+  .battery-fill.mid{background:linear-gradient(90deg,#b97a00,var(--amber))}
+  .battery-cap{width:12px;height:34px;background:#4a4a50;border-radius:0 6px 6px 0;margin-left:4px}
+  .battery-pct{
+    font-family:"Barlow Condensed",sans-serif;font-size:64px;font-weight:800;line-height:1;margin-top:8px;
+  }
+  .battery-pct small{font-size:30px;color:var(--muted)}
+  .gauge-note{color:var(--faint);font-size:15px;margin:6px 0 0}
+  .zone-scale{display:flex;gap:6px;margin-top:16px;font-size:12.5px;font-weight:700;text-align:center}
+  .zone-scale span{padding:7px 4px;border-radius:8px;background:#101012;border:1px solid var(--line);color:var(--muted)}
+  .zone-scale .z-low{flex:15}.zone-scale .z-ok{flex:65}.zone-scale .z-full{flex:20}
+  .zone-scale .active{border-color:var(--red);color:#fff;background:var(--red-soft)}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-title{
+    font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:800;
+    font-size:clamp(32px,7vw,46px);line-height:1;margin:0 0 10px;
+  }
+  .sec-title .red{color:var(--red2)}
+  .sec-sub{color:var(--muted);max-width:42em;margin:0 0 24px;font-size:18px}
+
+  .truth{display:grid;gap:14px}
+  .truth-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel)}
+  .truth-card h3{margin:0 0 12px;font-size:19px;display:flex;gap:10px;align-items:center}
+  .truth-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
+  .truth-card li{padding-left:28px;position:relative}
+  .truth-card li::before{position:absolute;left:0;top:0;font-weight:800}
+  .truth-yes li::before{content:"✓";color:var(--green)}
+  .truth-no li::before{content:"✕";color:var(--red2)}
+  .truth-no{border-color:rgba(225,6,0,.45);background:linear-gradient(180deg,rgba(225,6,0,.08),var(--panel))}
+
+  /* ---------- guided steps ---------- */
+  .progress-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .progress-track{flex:1;height:10px;border-radius:99px;background:#1e1e21;overflow:hidden}
+  .progress-fill{height:100%;width:20%;background:linear-gradient(90deg,#8f0400,var(--red2));border-radius:99px;transition:width .45s ease}
+  .progress-label{font-weight:800;white-space:nowrap;color:var(--muted)}
+  .progress-label b{color:#fff}
+  .step-dots{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .dot{
+    min-width:48px;min-height:48px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-weight:800;font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .dot.current{border-color:var(--red);color:#fff;background:var(--red-soft)}
+  .dot.done{color:var(--green);border-color:rgba(47,214,111,.5)}
+  .step-card{
+    border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+  }
+  .step-top{display:flex;gap:18px;padding:26px 24px 4px;align-items:flex-start}
+  .step-num{
+    font-family:"Barlow Condensed",sans-serif;font-size:76px;font-weight:800;line-height:.85;
+    color:transparent;-webkit-text-stroke:2px var(--red2);flex:none;
+  }
+  .step-kicker{color:var(--red2);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:4px 0 2px}
+  .step-card h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:34px;line-height:1.02;margin:0}
+  .step-body{padding:14px 24px 6px;color:var(--muted);font-size:18px}
+  .step-body p{margin:0 0 12px}
+  .step-body strong{color:var(--text)}
+  .step-tips{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:9px}
+  .step-tips li{padding-left:26px;position:relative}
+  .step-tips li::before{content:"▸";position:absolute;left:2px;color:var(--red2);font-weight:800}
+  .step-actions{display:flex;flex-wrap:wrap;gap:12px;padding:18px 24px 26px}
+  .step-actions .btn{flex:1 1 200px}
+  .btn-back{flex:0 1 auto !important}
+  .done-banner{
+    display:none;margin:0 24px 24px;padding:18px;border-radius:16px;
+    border:1px solid rgba(47,214,111,.55);background:rgba(47,214,111,.1);color:#d9ffe6;
+  }
+  .done-banner.show{display:block}
+  .done-banner strong{color:var(--green)}
+
+  /* ---------- timer ---------- */
+  .timer{
+    margin:8px 24px 4px;border:1px dashed #4a4a50;border-radius:18px;padding:20px;background:#0d0d0f;
+  }
+  .timer h4{margin:0 0 4px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .timer-clock{
+    font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(58px,15vw,84px);
+    line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;
+  }
+  .timer-track{height:12px;border-radius:99px;background:#1e1e21;overflow:hidden;margin:14px 0 18px}
+  .timer-fill{height:100%;width:0%;background:linear-gradient(90deg,#8f0400,var(--red2));transition:width .3s linear}
+  .timer-controls{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    min-height:48px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--muted);font-weight:800;font-size:16px;
+  }
+  .chip.selected{border-color:var(--red);color:#fff;background:var(--red-soft)}
+  .chip:disabled{opacity:.45;cursor:not-allowed}
+  .timer .btn{min-height:48px;padding:10px 22px}
+  .timer-msg{margin:14px 0 0;color:var(--muted);font-size:16px;min-height:1.5em}
+  .timer.finished{border:2px solid var(--green);animation:pulse 1s ease-in-out 6}
+  .timer.finished .timer-clock{color:var(--green)}
+  .timer.finished .timer-msg{color:var(--green);font-weight:800;font-size:18px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,214,111,0)}50%{box-shadow:0 0 0 10px rgba(47,214,111,.25)}}
+  @media (prefers-reduced-motion:reduce){
+    .timer.finished{animation:none}
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  .timer-alert{
+    display:none;position:sticky;top:12px;z-index:20;margin:0 0 16px;
+    padding:16px 18px;border-radius:16px;background:#0d2b18;border:1px solid var(--green);
+    color:#d9ffe6;font-weight:700;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .timer-alert.show{display:flex}
+  .timer-alert button{
+    margin-left:auto;min-height:44px;padding:8px 18px;border-radius:10px;border:0;
+    background:var(--green);color:#06230f;font-weight:800;
+  }
+
+  /* ---------- checklist ---------- */
+  .check-grid{display:grid;gap:12px}
+  .sign{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;
+    padding:18px;border-radius:var(--radius);border:1px solid var(--line);
+    background:var(--panel);color:var(--text);min-height:64px;
+  }
+  .sign .box{
+    flex:none;width:30px;height:30px;border-radius:9px;border:2px solid #4a4a50;
+    display:grid;place-items:center;font-weight:900;color:transparent;margin-top:2px;font-size:18px;
+  }
+  .sign b{display:block;font-size:18px}
+  .sign span.desc{color:var(--muted);font-size:16px}
+  .sign[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft)}
+  .sign[aria-pressed="true"] .box{background:var(--red);border-color:var(--red);color:#fff}
+  .sign.danger[aria-pressed="true"]{border-color:var(--red2);box-shadow:0 0 0 2px rgba(255,42,31,.35)}
+  .verdict{
+    margin-top:18px;border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--panel);
+  }
+  .verdict h3{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:30px;line-height:1.05}
+  .verdict p{margin:0;color:var(--muted);font-size:17px}
+  .verdict .btn{margin-top:16px}
+  .verdict.warn{border-color:rgba(255,176,32,.6);background:linear-gradient(180deg,rgba(255,176,32,.09),var(--panel))}
+  .verdict.warn h3{color:var(--amber)}
+  .verdict.bad{border-color:var(--red2);background:linear-gradient(180deg,rgba(225,6,0,.16),var(--panel))}
+  .verdict.bad h3{color:var(--red2)}
+  .verdict.ok h3{color:var(--green)}
+
+  /* ---------- tips ---------- */
+  .tips{display:grid;gap:12px}
+  .tip{
+    display:flex;gap:16px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  }
+  .tip .n{
+    font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:800;color:var(--red2);
+    line-height:1;flex:none;min-width:38px;
+  }
+  .tip h3{margin:2px 0 4px;font-size:19px}
+  .tip p{margin:0;color:var(--muted)}
+
+  .note{
+    margin-top:26px;padding:20px 22px;border-radius:var(--radius);
+    border:1px solid var(--line);background:#101012;color:var(--muted);
+  }
+  .note strong{color:var(--text)}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:56px;border-top:1px solid var(--line);
+    background:radial-gradient(520px 240px at 50% 0%,rgba(225,6,0,.18),transparent 65%),#0d0d0f;
+  }
+  .footer-inner{padding:40px 0 48px;text-align:center}
+  .footer-inner .brand{justify-content:center}
+  .footer-inner p{color:var(--muted);margin:14px auto 0;max-width:34em}
+  .footer-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+  .btn-whats{background:#1faa55;color:#fff;box-shadow:0 10px 28px rgba(31,170,85,.3)}
+  .btn-whats:hover{background:#23c05f}
+  .footer-site{margin-top:20px;color:var(--faint);font-size:15px}
+  .footer-site a{color:var(--muted);font-weight:700;padding:8px 4px;display:inline-block}
+
+  @media (min-width:820px){
+    .hero-inner{grid-template-columns:1.15fr .85fr;align-items:center;padding:52px 0 60px}
+    .truth{grid-template-columns:1fr 1fr}
+    .check-grid{grid-template-columns:1fr 1fr}
+    .tips{grid-template-columns:1fr 1fr}
+    .step-top,.step-body{padding-left:34px;padding-right:34px}
+    .step-actions{padding-left:34px;padding-right:34px}
+    .timer{margin-left:34px;margin-right:34px}
+    .done-banner{margin-left:34px;margin-right:34px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">F</span>
+        <span>F-TECH<small>Assistência Técnica · Muaná/PA</small></span>
+      </div>
+      <h1>Calibrador<br>de <span class="red">Bateria</span></h1>
+      <p class="lede">A porcentagem pula, o celular desliga com carga ou marca errado? A calibração ensina o Android a <strong>ler a bateria de novo</strong> — sem milagre e sem promessa falsa.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#calibrar">Começar a calibração</a>
+        <a class="btn btn-ghost" href="#sinais">Minha bateria está ruim?</a>
+      </div>
+    </div>
+
+    <div class="gauge-card" aria-label="Nível atual da bateria deste aparelho">
+      <div class="gauge-head">
+        <h2>Bateria deste aparelho</h2>
+        <span class="charge-state" id="chargeState">Lendo…</span>
+      </div>
+      <div class="battery" aria-hidden="true">
+        <div class="battery-shell"><div class="battery-fill" id="batteryFill"></div></div>
+        <div class="battery-cap"></div>
+      </div>
+      <div class="battery-pct"><span id="batteryPct">--</span><small>%</small></div>
+      <p class="gauge-note" id="gaugeNote">Tentando ler o nível real da bateria pelo navegador…</p>
+      <div class="zone-scale" aria-hidden="true">
+        <span class="z-low" id="zoneLow">10–15% · começar</span>
+        <span class="z-ok" id="zoneOk">uso normal</span>
+        <span class="z-full" id="zoneFull">100% · carga extra</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Verdade sobre calibração -->
+  <section aria-labelledby="verdade">
+    <h2 class="sec-title" id="verdade">Antes de tudo: <span class="red">a verdade</span></h2>
+    <p class="sec-sub">Calibrar <strong>não conserta bateria gasta</strong> e não aumenta a capacidade. Serve para o Android recalcular a porcentagem quando ela está mentindo.</p>
+    <div class="truth">
+      <div class="truth-card truth-yes">
+        <h3>✓ A calibração ajuda quando</h3>
+        <ul>
+          <li>A porcentagem <strong>pula</strong> (ex.: de 40% pra 15% de uma vez)</li>
+          <li>O celular <strong>desliga com carga</strong> ainda marcada</li>
+          <li>A porcentagem fica travada ou sobe e desce sem motivo</li>
+          <li>Você trocou a bateria ou atualizou o sistema recentemente</li>
+        </ul>
+      </div>
+      <div class="truth-card truth-no">
+        <h3>✕ A calibração NÃO resolve</h3>
+        <ul>
+          <li>Bateria <strong>inchada</strong> ou tampa levantando</li>
+          <li>Celular <strong>esquentando muito</strong> no uso ou na carga</li>
+          <li>Descarga rápida mesmo depois de calibrar</li>
+          <li>Bateria velha, com anos de uso — aí é troca, não calibração</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passo a passo -->
+  <section id="calibrar" aria-labelledby="passos">
+    <h2 class="sec-title" id="passos">Calibração <span class="red">guiada</span></h2>
+    <p class="sec-sub">Um passo por vez. Faça no seu ritmo — a carga completa leva um tempo, e está tudo bem. Repita <strong>no máximo 1 vez por mês</strong>.</p>
+
+    <div class="timer-alert" id="timerAlert" role="alert">
+      <span>⏰ Tempo da carga extra terminado! Pode tirar da tomada e seguir para o próximo passo.</span>
+      <button type="button" id="timerAlertOk">Entendi</button>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label">Passo <b id="progressNow">1</b> de 5</span>
+    </div>
+    <div class="step-dots" id="stepDots" role="group" aria-label="Ir para um passo"></div>
+
+    <article class="step-card" aria-live="polite">
+      <div class="step-top">
+        <span class="step-num" id="stepNum" aria-hidden="true">1</span>
+        <div>
+          <p class="step-kicker" id="stepKicker">Preparação</p>
+          <h3 id="stepTitle">Use até 10–15%</h3>
+        </div>
+      </div>
+      <div class="step-body" id="stepBody"></div>
+
+      <div class="timer" id="timerBox" hidden>
+        <h4>Temporizador da carga extra</h4>
+        <div class="timer-clock" id="timerClock">30:00</div>
+        <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="timer-controls">
+          <button type="button" class="chip selected" id="chip30" aria-pressed="true">30 min</button>
+          <button type="button" class="chip" id="chip60" aria-pressed="false">60 min</button>
+          <button type="button" class="btn btn-red" id="timerToggle">Iniciar</button>
+          <button type="button" class="btn btn-ghost" id="timerReset">Zerar</button>
+        </div>
+        <p class="timer-msg" id="timerMsg">Deixe o celular na tomada e inicie o temporizador. Avisamos aqui quando terminar.</p>
+      </div>
+
+      <div class="done-banner" id="doneBanner">
+        <strong>Calibração concluída!</strong> Agora observe nos próximos dias: se a porcentagem parou de pular e o celular não desliga mais com carga, deu certo. Se continuar descarregando rápido, a bateria pode estar gasta — passa na F-TECH pra gente avaliar.
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn btn-ghost btn-back" id="btnBack">← Voltar</button>
+        <button type="button" class="btn btn-red" id="btnNext">Concluí, próximo passo →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Checklist -->
+  <section id="sinais" aria-labelledby="checklist">
+    <h2 class="sec-title" id="checklist">Sinais de bateria <span class="red">pedindo troca</span></h2>
+    <p class="sec-sub">Marque o que acontece com o seu celular. A gente te diz, sem enrolação, se é caso de calibrar ou de trocar.</p>
+
+    <div class="check-grid" id="checkGrid">
+      <button type="button" class="sign danger" data-sign="inchaco" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Bateria inchada</b><span class="desc">A traseira está estufada ou o celular balança na mesa.</span></span>
+      </button>
+      <button type="button" class="sign danger" data-sign="tampa" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Tampa levantando</b><span class="desc">A tampa ou a tela está descolando, abrindo uma fresta.</span></span>
+      </button>
+      <button type="button" class="sign" data-sign="esquenta" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Esquenta muito</b><span class="desc">Fica quente no uso leve ou durante a carga.</span></span>
+      </button>
+      <button type="button" class="sign" data-sign="desliga" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Desliga sozinho</b><span class="desc">Apaga do nada, mesmo com carga marcada.</span></span>
+      </button>
+      <button type="button" class="sign" data-sign="queda" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Cai de 30% pra 0</b><span class="desc">A porcentagem despenca de uma vez, sem uso pesado.</span></span>
+      </button>
+      <button type="button" class="sign" data-sign="rapido" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span><b>Não dura o dia</b><span class="desc">Mesmo calibrada, precisa carregar várias vezes ao dia.</span></span>
+      </button>
+    </div>
+
+    <div class="verdict ok" id="verdict" aria-live="polite">
+      <h3 id="verdictTitle">Nenhum sinal marcado</h3>
+      <p id="verdictText">Se a porcentagem só está pulando ou marcando errado, faça a calibração guiada acima. Se aparecer algum sinal da lista, marque aqui pra ver a orientação.</p>
+      <a class="btn btn-whats" id="verdictCta" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener" hidden>Falar com a F-TECH no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Dicas -->
+  <section aria-labelledby="dicas">
+    <h2 class="sec-title" id="dicas">Pra bateria <span class="red">durar mais</span></h2>
+    <p class="sec-sub">Hábitos simples que protegem a bateria no dia a dia — valem pra qualquer celular.</p>
+    <div class="tips">
+      <div class="tip"><span class="n">01</span><div><h3>Evite zerar toda hora</h3><p>No dia a dia, carregue quando chegar perto de 20%. Deixar zerar sempre desgasta a bateria mais rápido.</p></div></div>
+      <div class="tip"><span class="n">02</span><div><h3>Use carregador e cabo bons</h3><p>Carregador fraco ou cabo danificado carrega mal, esquenta e ainda bagunça a leitura da porcentagem.</p></div></div>
+      <div class="tip"><span class="n">03</span><div><h3>Fuja do calor</h3><p>Sol direto, carro fechado e jogar carregando são os maiores inimigos da bateria. Calor acelera o desgaste.</p></div></div>
+      <div class="tip"><span class="n">04</span><div><h3>Brilho no automático</h3><p>A tela é quem mais consome. Brilho adaptativo e tempo de tela curto fazem diferença real no fim do dia.</p></div></div>
+      <div class="tip"><span class="n">05</span><div><h3>Olho nos apps famintos</h3><p>Em Configurações → Bateria, veja quem está consumindo demais em segundo plano e limite esses apps.</p></div></div>
+      <div class="tip"><span class="n">06</span><div><h3>Calibre só quando precisar</h3><p>Calibração é correção de leitura, não manutenção mensal obrigatória. No máximo 1 vez por mês, e só se a porcentagem estiver mentindo.</p></div></div>
+    </div>
+
+    <div class="note">
+      <strong>Usa iPhone?</strong> O processo é parecido, mas o iOS recalcula a porcentagem de outro jeito e alguns modelos têm recalibração própria nas configurações de bateria. Se a porcentagem estiver estranha ou aparecer aviso de manutenção, traz na F-TECH que a gente avalia na hora.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">F</span>
+      <span>F-TECH<small>Assistência Técnica</small></span>
+    </div>
+    <p>Calibrou e mesmo assim a bateria não aguenta? Traz pra F-TECH em Muaná/PA — a gente avalia e, se for caso de troca, resolve com garantia.</p>
+    <div class="footer-cta">
+      <a class="btn btn-whats" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">Chama no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://tinyurl.com/ftech-muana" target="_blank" rel="noopener">Site da F-TECH</a>
+    </div>
+    <p class="footer-site">F-TECH Assistência Técnica · Muaná/PA · <a href="https://tinyurl.com/ftech-muana" target="_blank" rel="noopener">tinyurl.com/ftech-muana</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- leitura real da bateria (quando o navegador permite) ---------- */
+  var pctEl = document.getElementById("batteryPct");
+  var fillEl = document.getElementById("batteryFill");
+  var stateEl = document.getElementById("chargeState");
+  var noteEl = document.getElementById("gaugeNote");
+  var zoneLow = document.getElementById("zoneLow");
+  var zoneOk = document.getElementById("zoneOk");
+  var zoneFull = document.getElementById("zoneFull");
+
+  function renderBattery(level, charging){
+    var pct = Math.round(level * 100);
+    pctEl.textContent = pct;
+    fillEl.style.width = pct + "%";
+    fillEl.className = "battery-fill" + (pct >= 60 ? " good" : pct >= 25 ? " mid" : "");
+    stateEl.textContent = charging ? "⚡ Carregando" : "Fora da tomada";
+    stateEl.className = "charge-state" + (charging ? " on" : "");
+    zoneLow.classList.toggle("active", pct <= 15);
+    zoneOk.classList.toggle("active", pct > 15 && pct < 100);
+    zoneFull.classList.toggle("active", pct >= 100);
+    if (pct <= 15 && !charging){
+      noteEl.textContent = "Você está na faixa de 10–15%: hora perfeita pra começar a calibração (passo 2).";
+    } else if (pct >= 100 && charging){
+      noteEl.textContent = "100% e na tomada: se estiver calibrando, deixe a carga extra do passo 3.";
+    } else if (charging){
+      noteEl.textContent = "Carregando. Na calibração, deixe chegar a 100% sem interromper.";
+    } else {
+      noteEl.textContent = "Nível lido direto do aparelho. Use normalmente até chegar em 10–15% pra calibrar.";
+    }
+  }
+
+  if (navigator.getBattery){
+    navigator.getBattery().then(function(batt){
+      function update(){ renderBattery(batt.level, batt.charging); }
+      update();
+      batt.addEventListener("levelchange", update);
+      batt.addEventListener("chargingchange", update);
+    }).catch(function(){
+      stateEl.textContent = "Leitura indisponível";
+      noteEl.textContent = "Este navegador não libera a leitura da bateria. Confira a porcentagem na barra do celular e siga os passos abaixo.";
+    });
+  } else {
+    stateEl.textContent = "Leitura indisponível";
+    noteEl.textContent = "Este navegador não libera a leitura da bateria. Confira a porcentagem na barra do celular e siga os passos abaixo.";
+  }
+
+  /* ---------- passo a passo guiado ---------- */
+  var steps = [
+    {
+      kicker: "Preparação",
+      title: "Use até 10–15%",
+      body: "<p>Use o celular normalmente até a bateria chegar em <strong>10–15%</strong>. Esse é o ponto de partida da calibração.</p>" +
+            "<ul class='step-tips'>" +
+            "<li>Não precisa deixar zerar — e <strong>não zere toda hora</strong>: isso desgasta a bateria.</li>" +
+            "<li>Se já estiver nessa faixa, pode avançar direto.</li>" +
+            "<li>Evite jogo pesado ou vídeo longo só pra forçar a descarga.</li></ul>"
+    },
+    {
+      kicker: "Carga completa",
+      title: "Carregue até 100% sem interromper",
+      body: "<p>Coloque na tomada com um <strong>carregador e cabo bons</strong> e deixe carregar até <strong>100%</strong>, sem ficar tirando e colocando.</p>" +
+            "<ul class='step-tips'>" +
+            "<li>De preferência, deixe o celular quieto durante a carga.</li>" +
+            "<li>Tire a capinha se ele esquentar — calor atrapalha.</li>" +
+            "<li>Se a bateria estiver inchada, <strong>não carregue</strong>: veja o checklist abaixo.</li></ul>"
+    },
+    {
+      kicker: "Carga extra",
+      title: "Deixe mais 30–60 min na tomada",
+      body: "<p>Chegou em 100%? <strong>Não tire ainda.</strong> Deixe mais <strong>30 a 60 minutos</strong> na tomada pra carga completar de verdade e o sistema registrar o topo.</p>" +
+            "<p>Use o temporizador abaixo — a gente avisa quando terminar.</p>",
+      timer: true
+    },
+    {
+      kicker: "Reinício",
+      title: "Reinicie o celular",
+      body: "<p>Tire da tomada e <strong>reinicie o aparelho</strong> (desligar e ligar de novo, não só bloquear a tela).</p>" +
+            "<ul class='step-tips'>" +
+            "<li>Isso força o Android a reler a bateria com os novos valores.</li>" +
+            "<li>Ao ligar, confira a porcentagem: ela deve estar perto de 100%.</li></ul>"
+    },
+    {
+      kicker: "Observação",
+      title: "Use e observe a porcentagem",
+      body: "<p>Use o celular normalmente nos próximos dias e observe: a porcentagem <strong>parou de pular</strong>? Não desliga mais com carga?</p>" +
+            "<ul class='step-tips'>" +
+            "<li>Se estabilizou, calibração feita. ✅</li>" +
+            "<li>Repita <strong>no máximo 1 vez por mês</strong> — calibrar toda semana não ajuda.</li>" +
+            "<li>Se continua descarregando rápido, a bateria pode estar gasta: marca os sinais no checklist abaixo.</li></ul>"
+    }
+  ];
+
+  var current = 0;
+  var completed = [false,false,false,false,false];
+  var numEl = document.getElementById("stepNum");
+  var kickerEl = document.getElementById("stepKicker");
+  var titleEl = document.getElementById("stepTitle");
+  var bodyEl = document.getElementById("stepBody");
+  var timerBox = document.getElementById("timerBox");
+  var doneBanner = document.getElementById("doneBanner");
+  var btnBack = document.getElementById("btnBack");
+  var btnNext = document.getElementById("btnNext");
+  var progressFill = document.getElementById("progressFill");
+  var progressNow = document.getElementById("progressNow");
+  var dotsEl = document.getElementById("stepDots");
+
+  var dotBtns = steps.map(function(_, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot";
+    b.addEventListener("click", function(){ goTo(i); });
+    dotsEl.appendChild(b);
+    return b;
+  });
+
+  function renderStep(){
+    var s = steps[current];
+    numEl.textContent = current + 1;
+    kickerEl.textContent = s.kicker;
+    titleEl.textContent = s.title;
+    bodyEl.innerHTML = s.body;
+    timerBox.hidden = !s.timer;
+    progressFill.style.width = ((current + 1) / steps.length * 100) + "%";
+    progressNow.textContent = current + 1;
+    btnBack.disabled = current === 0;
+    btnBack.style.opacity = current === 0 ? ".4" : "1";
+    var allDone = completed.every(Boolean);
+    doneBanner.classList.toggle("show", allDone && current === steps.length - 1);
+    if (current === steps.length - 1){
+      btnNext.textContent = completed[current] ? "↻ Refazer a calibração" : "Concluí a calibração ✓";
+    } else {
+      btnNext.textContent = "Concluí, próximo passo →";
+    }
+    dotBtns.forEach(function(b, i){
+      b.textContent = (completed[i] ? "✓ " : "") + (i + 1);
+      b.className = "dot" + (i === current ? " current" : completed[i] ? " done" : "");
+      b.setAttribute("aria-label", "Passo " + (i + 1) + ": " + steps[i].title + (completed[i] ? " (concluído)" : ""));
+      if (i === current) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+  }
+  function goTo(i){
+    current = Math.max(0, Math.min(steps.length - 1, i));
+    renderStep();
+  }
+  btnBack.addEventListener("click", function(){ goTo(current - 1); });
+  btnNext.addEventListener("click", function(){
+    if (current === steps.length - 1 && completed[current]){
+      completed = [false,false,false,false,false];
+      goTo(0);
+      document.getElementById("calibrar").scrollIntoView({behavior:"smooth"});
+      return;
+    }
+    completed[current] = true;
+    if (current < steps.length - 1) goTo(current + 1);
+    else renderStep();
+  });
+  renderStep();
+
+  /* ---------- temporizador da carga extra ---------- */
+  var totalSec = 30 * 60;
+  var remainingSec = totalSec;
+  var endAt = null;
+  var intervalId = null;
+  var clockEl = document.getElementById("timerClock");
+  var timerFill = document.getElementById("timerFill");
+  var timerMsg = document.getElementById("timerMsg");
+  var toggleBtn = document.getElementById("timerToggle");
+  var resetBtn = document.getElementById("timerReset");
+  var chip30 = document.getElementById("chip30");
+  var chip60 = document.getElementById("chip60");
+  var alertBox = document.getElementById("timerAlert");
+
+  function fmt(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function renderTimer(){
+    clockEl.textContent = fmt(Math.max(0, Math.ceil(remainingSec)));
+    timerFill.style.width = (totalSec ? (1 - remainingSec / totalSec) * 100 : 0) + "%";
+  }
+  function setDuration(min){
+    if (intervalId) return;
+    totalSec = min * 60;
+    remainingSec = totalSec;
+    chip30.classList.toggle("selected", min === 30);
+    chip60.classList.toggle("selected", min === 60);
+    chip30.setAttribute("aria-pressed", min === 30 ? "true" : "false");
+    chip60.setAttribute("aria-pressed", min === 60 ? "true" : "false");
+    timerBox.classList.remove("finished");
+    toggleBtn.textContent = "Iniciar";
+    timerMsg.textContent = "Deixe o celular na tomada e inicie o temporizador. Avisamos aqui quando terminar.";
+    renderTimer();
+  }
+  function finishTimer(){
+    clearInterval(intervalId);
+    intervalId = null;
+    remainingSec = 0;
+    renderTimer();
+    toggleBtn.textContent = "Iniciar de novo";
+    chip30.disabled = chip60.disabled = false;
+    timerBox.classList.add("finished");
+    timerMsg.textContent = "⏰ Terminou! Pode tirar da tomada e seguir para o próximo passo.";
+    alertBox.classList.add("show");
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+  }
+  function tick(){
+    remainingSec = (endAt - Date.now()) / 1000;
+    if (remainingSec <= 0){ finishTimer(); return; }
+    renderTimer();
+  }
+  toggleBtn.addEventListener("click", function(){
+    if (intervalId){
+      clearInterval(intervalId);
+      intervalId = null;
+      remainingSec = Math.max(0, (endAt - Date.now()) / 1000);
+      toggleBtn.textContent = "Continuar";
+      chip30.disabled = chip60.disabled = false;
+      timerMsg.textContent = "Pausado. O celular continua na tomada — retome quando quiser.";
+      renderTimer();
+      return;
+    }
+    if (remainingSec <= 0) remainingSec = totalSec;
+    timerBox.classList.remove("finished");
+    alertBox.classList.remove("show");
+    endAt = Date.now() + remainingSec * 1000;
+    intervalId = setInterval(tick, 250);
+    toggleBtn.textContent = "Pausar";
+    chip30.disabled = chip60.disabled = true;
+    timerMsg.textContent = "Contando… deixe o celular quieto na tomada. Você pode sair desta tela: o aviso aparece aqui ao terminar.";
+  });
+  resetBtn.addEventListener("click", function(){
+    clearInterval(intervalId);
+    intervalId = null;
+    chip30.disabled = chip60.disabled = false;
+    alertBox.classList.remove("show");
+    setDuration(totalSec / 60);
+  });
+  chip30.addEventListener("click", function(){ setDuration(30); });
+  chip60.addEventListener("click", function(){ setDuration(60); });
+  document.getElementById("timerAlertOk").addEventListener("click", function(){
+    alertBox.classList.remove("show");
+  });
+  renderTimer();
+
+  /* ---------- checklist de sinais ---------- */
+  var signs = Array.prototype.slice.call(document.querySelectorAll(".sign"));
+  var verdict = document.getElementById("verdict");
+  var verdictTitle = document.getElementById("verdictTitle");
+  var verdictText = document.getElementById("verdictText");
+  var verdictCta = document.getElementById("verdictCta");
+
+  function updateVerdict(){
+    var marked = signs.filter(function(s){ return s.getAttribute("aria-pressed") === "true"; })
+                      .map(function(s){ return s.getAttribute("data-sign"); });
+    var swelling = marked.indexOf("inchaco") !== -1 || marked.indexOf("tampa") !== -1;
+    verdictCta.hidden = marked.length === 0;
+
+    if (swelling){
+      verdict.className = "verdict bad";
+      verdictTitle.textContent = "⚠ Pare: não carregue esse celular";
+      verdictText.textContent = "Bateria inchada ou tampa levantando é sinal de bateria estufada — calibração não resolve e carregar pode piorar. Não aperte, não fure e não deixe no calor. Traz pra F-TECH o quanto antes pra troca segura da bateria.";
+    } else if (marked.length >= 3){
+      verdict.className = "verdict bad";
+      verdictTitle.textContent = "Isso é bateria pedindo troca";
+      verdictText.textContent = "Com vários sinais juntos, o problema quase certamente é desgaste da bateria — calibrar não vai devolver a duração. Traz na F-TECH pra gente confirmar e trocar com garantia.";
+    } else if (marked.length >= 1){
+      verdict.className = "verdict warn";
+      verdictTitle.textContent = "Vale calibrar e observar";
+      verdictText.textContent = "Faça a calibração guiada acima uma vez e observe por alguns dias. Se o sinal continuar — principalmente se descarregar rápido mesmo calibrada — a bateria provavelmente está gasta e o caminho é a troca. Na dúvida, chama a F-TECH no WhatsApp.";
+    } else {
+      verdict.className = "verdict ok";
+      verdictTitle.textContent = "Nenhum sinal marcado";
+      verdictText.textContent = "Se a porcentagem só está pulando ou marcando errado, faça a calibração guiada acima. Se aparecer algum sinal da lista, marque aqui pra ver a orientação.";
+    }
+  }
+  signs.forEach(function(s){
+    s.addEventListener("click", function(){
+      s.setAttribute("aria-pressed", s.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      updateVerdict();
+    });
+  });
+  updateVerdict();
+})();
+</script>
+</body>
+</html>

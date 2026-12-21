@@ -226,6 +226,10 @@
   a.app:hover{border-color:#4a4a53; transform:translateY(-3px)}
   .app-icon{width:52px; height:52px; border-radius:15px; display:grid; place-items:center; margin-bottom:12px; color:#fff}
   .app-icon svg{width:27px; height:27px}
+  .app-cal{border-color:rgba(255,43,31,.55); background:linear-gradient(165deg,rgba(225,6,0,.22),var(--panel)); box-shadow:0 14px 34px rgba(225,6,0,.18)}
+  a.app-cal:hover{border-color:var(--red2)}
+  .app-cal .app-icon{background:linear-gradient(145deg,var(--red2),var(--red-dark))}
+  .app-cal .go{color:#ffb3ad}
   .app-wa .app-icon{background:linear-gradient(145deg,#2bd46c,#0e7a3c)}
   .app-ig .app-icon{background:linear-gradient(145deg,#f9a03f,#e1306c 55%,#833ab4)}
   .app-tt .app-icon{background:#000; border:1px solid #3a3a41; box-shadow:3px 3px 0 rgba(37,244,238,.55), -3px -3px 0 rgba(254,44,85,.55)}
@@ -308,7 +312,7 @@
     <nav class="nav-links" aria-label="Seções do site">
       <a href="#servicos">Serviços</a>
       <a href="#dicas">Dicas</a>
-      <a href="#links">Links</a>
+      <a href="#links">Aplicativos</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-wa btn-nav" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">
@@ -600,9 +604,15 @@
       <div class="section-head">
         <span class="kicker">Links e aplicativos</span>
         <h2>A F-TECH <span class="red">na internet</span></h2>
-        <p>Chama no WhatsApp, segue a loja e acompanha os vídeos de conserto passo a passo.</p>
+        <p>Usa o calibrador de bateria grátis, chama no WhatsApp, segue a loja e acompanha os vídeos de conserto passo a passo.</p>
       </div>
       <div class="app-grid">
+        <a class="app app-cal" href="apps/calibrador-bateria.html">
+          <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Calibrador de Bateria F-TECH</h3>
+          <p>Passo a passo guiado para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga.</p>
+          <span class="go">Abrir o calibrador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span>
+        </a>
         <a class="app app-wa" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.6c.3 2.3 4.3 6.3 6.6 6.6l1.5-1.5 2.6 1.3c-.3 1.5-1.6 2.4-3.1 2.2C11.5 16.6 7.4 12.5 6.8 7.6 6.6 6.1 7.5 4.8 9 4.5l1.3 2.6-1.5 1.5Z" fill="currentColor" stroke="none"/></svg></span>
           <h3>WhatsApp</h3>
@@ -621,11 +631,6 @@
           <p>@fabriciomartins96 — vídeos de conserto e dicas de celular.</p>
           <span class="go">Ver os vídeos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span>
         </a>
-        <div class="app app-soon" aria-label="Espaço reservado para novos links">
-          <span class="plus" aria-hidden="true">+</span>
-          <h3>Mais links em breve</h3>
-          <p>Novos aplicativos e links úteis da loja vão aparecer aqui.</p>
-        </div>
       </div>
     </div>
   </section>
