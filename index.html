@@ -94,7 +94,7 @@
       linear-gradient(0deg, var(--bg) 4%, rgba(10,10,11,.86) 52%, rgba(10,10,11,.35) 100%)}
   }
   .hero-in{padding:84px 0 96px; max-width:680px}
-  @media(max-width:700px){ .hero-in{padding:230px 0 64px} }
+  @media(max-width:700px){ .hero-in{padding:150px 0 64px} }
   .hero-tag{
     display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:999px;
     border:1px solid rgba(255,43,31,.55); background:rgba(225,6,0,.14);
@@ -169,6 +169,9 @@
     background:rgba(34,193,94,.14); border:1px solid rgba(34,193,94,.45); color:#7ce6a6;
     font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   }
+  .card-app{border-color:rgba(255,43,31,.55); background:linear-gradient(165deg,rgba(225,6,0,.22),var(--panel)); box-shadow:0 14px 34px rgba(225,6,0,.18)}
+  .card-app .card-icon{background:linear-gradient(145deg,var(--red2),var(--red-dark)); border-color:transparent; color:#fff}
+  .card-app .card-link svg{color:var(--red2)}
 
   /* ---------- Why ---------- */
   .why{background:var(--bg2); border-block:1px solid var(--line)}
@@ -369,6 +372,7 @@
         <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
         <button class="filter" type="button" data-filter="reparo" aria-pressed="false">Reparos</button>
         <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
+        <button class="filter" type="button" data-filter="aplicativos" aria-pressed="false">Aplicativos</button>
         <button class="filter" type="button" data-filter="outros" aria-pressed="false">Outros</button>
       </div>
 
@@ -386,6 +390,14 @@
           <h3>Troca de bateria</h3>
           <p>Descarrega rápido, desliga sozinho ou esquenta? Bateria nova e aparelho testado.</p>
           <a class="card-link" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
+        </article>
+
+        <article class="card card-app" data-cat="aplicativos">
+          <span class="badge">Grátis</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>CalibraFácil F-TECH</h3>
+          <p>Nosso aplicativo grátis: passo a passo para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga.</p>
+          <a class="card-link" href="apps/calibrador-bateria.html">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
         </article>
 
         <article class="card" data-cat="reparo">
