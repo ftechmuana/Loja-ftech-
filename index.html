@@ -172,6 +172,16 @@
   .card-app{border-color:rgba(255,43,31,.55); background:linear-gradient(165deg,rgba(225,6,0,.22),var(--panel)); box-shadow:0 14px 34px rgba(225,6,0,.18)}
   .card-app .card-icon{background:linear-gradient(145deg,var(--red2),var(--red-dark)); border-color:transparent; color:#fff}
   .card-app .card-link svg{color:var(--red2)}
+  .card-actions,.app-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
+  .btn-download{
+    display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:11px 18px;
+    border-radius:999px; background:var(--red); color:#fff; font-weight:700; text-decoration:none;
+    box-shadow:0 8px 22px rgba(225,6,0,.32);
+  }
+  .btn-download:hover{background:var(--red2)}
+  .btn-download svg{width:19px; height:19px; flex:0 0 19px; color:#fff}
+  .app-actions{margin-top:14px}
+  .app-actions .go{margin-top:0}
 
   /* ---------- Why ---------- */
   .why{background:var(--bg2); border-block:1px solid var(--line)}
@@ -396,8 +406,11 @@
           <span class="badge">Grátis</span>
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></div>
           <h3>CalibraFácil F-TECH</h3>
-          <p>Nosso aplicativo grátis: passo a passo para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga.</p>
-          <a class="card-link" href="https://ftechmuana.github.io/Loja-ftech-/apps/calibrador-bateria.html" target="_blank" rel="noopener">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
+          <p>Nosso aplicativo grátis: passo a passo para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga. Usa direto no navegador ou baixa e instala no celular (Android).</p>
+          <div class="card-actions">
+            <a class="card-link" href="https://ftechmuana.github.io/Loja-ftech-/apps/calibrador-bateria.html" target="_blank" rel="noopener">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
+            <a class="btn-download" href="https://github.com/ftechmuana/Loja-ftech-/releases/download/v1.0/CalibraFacil-FTECH.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> Baixar app Android</a>
+          </div>
         </article>
 
         <article class="card" data-cat="reparo">
@@ -619,12 +632,15 @@
         <p>Usa o calibrador de bateria grátis, chama no WhatsApp, segue a loja e acompanha os vídeos de conserto passo a passo.</p>
       </div>
       <div class="app-grid">
-        <a class="app app-cal" href="https://ftechmuana.github.io/Loja-ftech-/apps/calibrador-bateria.html" target="_blank" rel="noopener">
+        <div class="app app-cal">
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></span>
           <h3>CalibraFácil F-TECH</h3>
-          <p>Passo a passo guiado para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga.</p>
-          <span class="go">Abrir o calibrador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span>
-        </a>
+          <p>Passo a passo guiado para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga. Usa direto no navegador ou baixa e instala no celular (Android).</p>
+          <div class="app-actions">
+            <a class="go" href="https://ftechmuana.github.io/Loja-ftech-/apps/calibrador-bateria.html" target="_blank" rel="noopener" style="text-decoration:none">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
+            <a class="btn-download" href="https://github.com/ftechmuana/Loja-ftech-/releases/download/v1.0/CalibraFacil-FTECH.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> Baixar app Android</a>
+          </div>
+        </div>
         <a class="app app-wa" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.6c.3 2.3 4.3 6.3 6.6 6.6l1.5-1.5 2.6 1.3c-.3 1.5-1.6 2.4-3.1 2.2C11.5 16.6 7.4 12.5 6.8 7.6 6.6 6.1 7.5 4.8 9 4.5l1.3 2.6-1.5 1.5Z" fill="currentColor" stroke="none"/></svg></span>
           <h3>WhatsApp</h3>
