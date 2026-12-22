@@ -200,6 +200,69 @@
   .why-list p{margin:6px 0 0; color:var(--muted)}
   .why-cta{margin-top:30px}
 
+  /* ---------- Garantia ---------- */
+  .guarantee-panel{
+    border:1px solid rgba(255,43,31,.45); border-radius:26px; overflow:hidden;
+    background:
+      radial-gradient(520px 300px at 0% -10%, rgba(225,6,0,.32), rgba(225,6,0,0) 65%),
+      linear-gradient(160deg,#1b1b1f,#101012);
+  }
+  .guarantee-grid{display:grid}
+  @media(min-width:980px){ .guarantee-grid{grid-template-columns:.85fr 1fr 1fr} }
+  .guarantee-hero{
+    padding:38px 30px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:6px;
+    border-bottom:1px solid var(--line);
+  }
+  @media(min-width:980px){ .guarantee-hero{border-bottom:0; border-right:1px solid var(--line); padding:44px 36px} }
+  .guarantee-shield{
+    width:74px; height:74px; border-radius:20px; display:grid; place-items:center; margin-bottom:18px;
+    background:linear-gradient(145deg,var(--red2),var(--red-dark)); color:#fff;
+    box-shadow:0 14px 32px rgba(225,6,0,.38);
+  }
+  .guarantee-shield svg{width:40px; height:40px}
+  .guarantee-time{
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; text-transform:uppercase;
+    font-size:clamp(3.6rem,9vw,5.2rem); line-height:.92;
+  }
+  .guarantee-time span{color:var(--red2)}
+  .guarantee-hero p{margin:8px 0 0; color:var(--muted); font-size:1.05rem; max-width:300px}
+  .guarantee-hero p strong{color:#fff}
+  .guarantee-col{padding:34px 30px}
+  @media(min-width:980px){ .guarantee-col{padding:40px 34px} }
+  .guarantee-col + .guarantee-col{border-top:1px solid var(--line)}
+  @media(min-width:640px) and (max-width:979px){
+    .guarantee-grid{grid-template-columns:1fr 1fr}
+    .guarantee-hero{grid-column:1 / -1}
+    .guarantee-col + .guarantee-col{border-top:0; border-left:1px solid var(--line)}
+  }
+  @media(min-width:980px){ .guarantee-col + .guarantee-col{border-top:0; border-left:1px solid var(--line)} }
+  .guarantee-col h3{font-size:1.7rem; font-weight:700; display:flex; align-items:center; gap:12px}
+  .guarantee-col h3 .tag{
+    width:38px; height:38px; flex:0 0 38px; border-radius:11px; display:grid; place-items:center;
+  }
+  .guarantee-col h3 .tag svg{width:21px; height:21px}
+  .covers h3 .tag{background:rgba(34,193,94,.15); border:1px solid rgba(34,193,94,.5); color:#7ce6a6}
+  .not-covers h3 .tag{background:rgba(225,6,0,.13); border:1px solid rgba(255,43,31,.45); color:#ff8f88}
+  .guarantee-list{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:16px}
+  .guarantee-list li{display:flex; gap:13px; align-items:flex-start; color:var(--muted)}
+  .guarantee-list li strong{color:var(--text)}
+  .guarantee-list .mark{
+    width:26px; height:26px; flex:0 0 26px; border-radius:50%; display:grid; place-items:center; margin-top:1px;
+  }
+  .guarantee-list .mark svg{width:14px; height:14px}
+  .covers .mark{background:rgba(34,193,94,.16); color:#7ce6a6}
+  .not-covers .mark{background:rgba(225,6,0,.16); color:#ff8f88}
+  .guarantee-action{
+    display:flex; flex-wrap:wrap; align-items:center; gap:20px 28px;
+    padding:28px 30px; border-top:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+  }
+  @media(min-width:980px){ .guarantee-action{padding:30px 36px} }
+  .guarantee-action-text{flex:1 1 420px}
+  .guarantee-action-text h3{font-size:1.7rem; font-weight:700}
+  .guarantee-action-text p{margin:8px 0 0; color:var(--muted)}
+  .guarantee-action-text p strong{color:var(--text)}
+
   /* ---------- Tips ---------- */
   .tips{display:grid; gap:16px}
   @media(min-width:900px){ .tips{grid-template-columns:repeat(3,1fr); align-items:start} }
@@ -324,6 +387,7 @@
     </a>
     <nav class="nav-links" aria-label="Seções do site">
       <a href="#servicos">Serviços</a>
+      <a href="#garantia">Garantia</a>
       <a href="#dicas">Dicas</a>
       <a href="#links">Aplicativos</a>
       <a href="#contato">Contato</a>
@@ -523,7 +587,7 @@
           <a class="card-link" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
         </article>
       </div>
-      <p style="color:var(--faint); margin:22px 0 0; font-size:.95rem">* Garantia de 3 meses em telas e conectores.</p>
+      <p style="color:var(--faint); margin:22px 0 0; font-size:.95rem">* Garantia de 3 meses em telas e conectores. <a href="#garantia" style="color:#ffb3ad; font-weight:600">Ver o que a garantia cobre</a></p>
     </div>
   </section>
 
@@ -571,8 +635,82 @@
     </div>
   </section>
 
+  <!-- Garantia -->
+  <section class="section" id="garantia">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Nossa garantia</span>
+        <h2>Consertou aqui, <span class="red">tem garantia</span></h2>
+        <p>Sem letra miúda: aqui fica claro o que a garantia cobre e o que ela não cobre, pra você consertar sabendo exatamente como funciona.</p>
+      </div>
+
+      <div class="guarantee-panel">
+        <div class="guarantee-grid">
+          <div class="guarantee-hero">
+            <span class="guarantee-shield" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <p class="guarantee-time">3 <span>meses</span></p>
+            <p>de garantia em <strong>telas</strong> e <strong>conectores de carga</strong> trocados aqui na F-TECH.</p>
+          </div>
+
+          <div class="guarantee-col covers">
+            <h3><span class="tag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span> O que cobre</h3>
+            <ul class="guarantee-list">
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+                <span><strong>Defeito da peça trocada</strong> — a tela ou o conector que colocamos apresentar problema por si só.</span>
+              </li>
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+                <span><strong>Problema no serviço feito</strong> — se o defeito voltar por causa do conserto, volta aqui que a gente resolve.</span>
+              </li>
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+                <span><strong>O mesmo defeito dentro do prazo</strong> — deu problema de novo nos 3 meses, sem queda nem dano, é com a gente.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="guarantee-col not-covers">
+            <h3><span class="tag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span> O que não cobre</h3>
+            <ul class="guarantee-list">
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                <span><strong>Queda ou impacto</strong> — tela trincada ou quebrada depois de cair não é defeito da peça.</span>
+              </li>
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                <span><strong>Pressão sobre a tela</strong> — sentar em cima, bolso apertado ou peso sobre o aparelho.</span>
+              </li>
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                <span><strong>Líquido e umidade</strong> — aparelho molhado depois do conserto fica fora da garantia.</span>
+              </li>
+              <li>
+                <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                <span><strong>Mau uso</strong> — dano causado pelo uso errado do aparelho ou de acessório inadequado.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guarantee-action">
+          <div class="guarantee-action-text">
+            <h3>Deu problema dentro da garantia?</h3>
+            <p><strong>Chama no WhatsApp</strong> contando o que aconteceu ou <strong>traz o aparelho na loja</strong>. A gente avalia: se for defeito da peça ou do serviço, resolve pra você.</p>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            Acionar a garantia
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Dicas -->
-  <section class="section" id="dicas">
+  <section class="section" id="dicas" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">Dicas rápidas</span>
@@ -745,6 +883,7 @@
     </div>
     <nav class="foot-links" aria-label="Links do rodapé">
       <a href="#servicos">Serviços</a>
+      <a href="#garantia">Garantia</a>
       <a href="#dicas">Dicas</a>
       <a href="https://www.instagram.com/ftech_assistencia_tecnica" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@fabriciomartins96" target="_blank" rel="noopener">TikTok</a>
