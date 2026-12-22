@@ -169,10 +169,7 @@
     background:rgba(34,193,94,.14); border:1px solid rgba(34,193,94,.45); color:#7ce6a6;
     font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   }
-  .card-app{border-color:rgba(255,43,31,.55); background:linear-gradient(165deg,rgba(225,6,0,.22),var(--panel)); box-shadow:0 14px 34px rgba(225,6,0,.18)}
-  .card-app .card-icon{background:linear-gradient(145deg,var(--red2),var(--red-dark)); border-color:transparent; color:#fff}
-  .card-app .card-link svg{color:var(--red2)}
-  .card-actions,.app-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
+  .app-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
   .btn-download{
     display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:11px 18px;
     border-radius:999px; background:var(--red); color:#fff; font-weight:700; text-decoration:none;
@@ -290,10 +287,12 @@
 
   /* ---------- App links ---------- */
   .apps{background:var(--bg2); border-block:1px solid var(--line)}
-  .app-grid{display:grid; gap:16px}
+  .app-grid{display:grid; gap:16px; margin-bottom:16px}
   @media(min-width:760px){ .app-grid{grid-template-columns:repeat(2,1fr)} }
-  @media(min-width:1060px){ .app-grid{grid-template-columns:repeat(4,1fr)} }
+  .social-grid{display:grid; gap:16px}
+  @media(min-width:760px){ .social-grid{grid-template-columns:repeat(3,1fr)} }
   .app{
+    position:relative;
     display:flex; flex-direction:column; gap:6px; padding:26px; min-height:178px;
     border-radius:var(--radius); text-decoration:none; border:1px solid var(--line);
     background:linear-gradient(165deg,var(--panel2),var(--panel));
@@ -316,6 +315,37 @@
   .app-soon{border-style:dashed; background:transparent; align-items:flex-start; justify-content:center}
   .app-soon h3{color:var(--muted)}
   .app-soon .plus{
+    width:52px; height:52px; border-radius:15px; display:grid; place-items:center; margin-bottom:12px;
+    border:1.5px dashed #45454e; color:var(--faint); font-size:1.7rem; font-weight:600; line-height:1;
+  }
+  .apps-subhead{font-size:clamp(1.8rem,4vw,2.4rem); font-weight:800; margin:38px 0 18px}
+  .apps-subhead .red{color:var(--red2)}
+  .apps-subhead:first-of-type{margin-top:0}
+
+  /* Aplicativos recomendados (de terceiros) */
+  .recommended{margin-top:42px; padding-top:38px; border-top:1px solid var(--line)}
+  .recommended-head{max-width:720px; margin-bottom:20px}
+  .recommended-head h3{font-size:clamp(1.8rem,4vw,2.4rem); font-weight:800}
+  .recommended-head h3 .red{color:var(--red2)}
+  .recommended-head p{color:var(--muted); margin:10px 0 0}
+  .rec-grid{display:grid; gap:16px}
+  @media(min-width:760px){ .rec-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1060px){ .rec-grid{grid-template-columns:repeat(3,1fr)} }
+  .rec-card .app-icon{background:var(--panel2); border:1px solid var(--line); color:var(--muted)}
+  .rec-author{font-size:.94rem; color:var(--faint)}
+  .rec-author strong{color:var(--muted)}
+  .rec-link{
+    display:inline-flex; align-items:center; gap:7px; font-weight:700; margin-top:14px;
+    min-height:44px; padding:8px 2px; color:#fff; text-decoration:none; align-self:flex-start;
+  }
+  .rec-link svg{width:17px; height:17px; color:var(--red2)}
+  .rec-link:hover{color:#ffd9d6}
+  .rec-empty{border-style:dashed; background:transparent; min-height:0; justify-content:center}
+  .rec-empty h4{
+    font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.01em;
+    font-size:1.5rem; font-weight:700; color:var(--muted); margin:0;
+  }
+  .rec-empty .plus{
     width:52px; height:52px; border-radius:15px; display:grid; place-items:center; margin-bottom:12px;
     border:1.5px dashed #45454e; color:var(--faint); font-size:1.7rem; font-weight:600; line-height:1;
   }
@@ -446,7 +476,6 @@
         <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
         <button class="filter" type="button" data-filter="reparo" aria-pressed="false">Reparos</button>
         <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
-        <button class="filter" type="button" data-filter="aplicativos" aria-pressed="false">Aplicativos</button>
         <button class="filter" type="button" data-filter="outros" aria-pressed="false">Outros</button>
       </div>
 
@@ -466,27 +495,7 @@
           <a class="card-link" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
         </article>
 
-        <article class="card card-app" data-cat="aplicativos">
-          <span class="badge">Grátis</span>
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></div>
-          <h3>CalibraFácil F-TECH</h3>
-          <p>Nosso aplicativo grátis: passo a passo para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga. Usa direto no navegador ou baixa e instala no celular (Android).</p>
-          <div class="card-actions">
-            <a class="card-link" href="https://ftechmuana.github.io/Loja-ftech-/apps/calibrador-bateria.html" target="_blank" rel="noopener">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
-            <a class="btn-download" href="https://github.com/ftechmuana/Loja-ftech-/releases/download/v1.0/CalibraFacil-FTECH.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> Baixar app Android</a>
-          </div>
-        </article>
 
-        <article class="card card-app" data-cat="aplicativos">
-          <span class="badge">Grátis</span>
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4c-.3 2-1.9 3.4-3.8 3.4-1 0-2-.4-2.7-1.2L14.2 15H9.8l-1.2 1.1c-.7.8-1.7 1.2-2.7 1.2-1.9 0-3.5-1.4-3.8-3.4A4.5 4.5 0 0 1 6.5 8.5Z"/><path d="M7.2 11v3.6M5.4 12.8h3.6"/><circle cx="15.8" cy="11.4" r=".7" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".7" fill="currentColor" stroke="none"/></svg></div>
-          <h3>F-TECH Gamer</h3>
-          <p>Nosso aplicativo grátis de otimização legítima para jogos: checklist antes de jogar, passo a passo para deixar o celular pronto e ajuste de sensibilidade dentro do jogo — tudo dentro das regras, sem risco de banimento. Usa direto no navegador ou baixa e instala no celular (Android).</p>
-          <div class="card-actions">
-            <a class="card-link" href="https://ftechmuana.github.io/Loja-ftech-/apps/ftech-gamer.html" target="_blank" rel="noopener">Abrir aplicativo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
-            <a class="btn-download" href="https://github.com/ftechmuana/Loja-ftech-/releases/download/gamer-v1.0/FTECH-Gamer.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> Baixar app Android</a>
-          </div>
-        </article>
 
         <article class="card" data-cat="reparo">
           <span class="badge">Garantia 3 meses</span>
@@ -778,10 +787,12 @@
       <div class="section-head">
         <span class="kicker">Links e aplicativos</span>
         <h2>A F-TECH <span class="red">na internet</span></h2>
-        <p>Usa o calibrador de bateria grátis, chama no WhatsApp, segue a loja e acompanha os vídeos de conserto passo a passo.</p>
+        <p>Os dois aplicativos grátis da F-TECH pra usar direto no navegador ou baixar no Android — e os canais da loja pra chamar, seguir e acompanhar os vídeos.</p>
       </div>
+      <h3 class="apps-subhead">Aplicativos <span class="red">da F-TECH</span></h3>
       <div class="app-grid">
         <div class="app app-cal">
+          <span class="badge">Grátis</span>
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8.5" rx="2"/><path d="M22 11v2.5"/><path d="M11.2 9.6 8.8 12.8h2.1l-.9 2.6 2.7-3.4h-2.2l.7-2.4Z" fill="currentColor" stroke="none"/></svg></span>
           <h3>CalibraFácil F-TECH</h3>
           <p>Passo a passo guiado para calibrar a bateria e corrigir a porcentagem que pula ou desliga com carga. Usa direto no navegador ou baixa e instala no celular (Android).</p>
@@ -791,6 +802,7 @@
           </div>
         </div>
         <div class="app app-cal">
+          <span class="badge">Grátis</span>
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4c-.3 2-1.9 3.4-3.8 3.4-1 0-2-.4-2.7-1.2L14.2 15H9.8l-1.2 1.1c-.7.8-1.7 1.2-2.7 1.2-1.9 0-3.5-1.4-3.8-3.4A4.5 4.5 0 0 1 6.5 8.5Z"/><path d="M7.2 11v3.6M5.4 12.8h3.6"/><circle cx="15.8" cy="11.4" r=".7" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".7" fill="currentColor" stroke="none"/></svg></span>
           <h3>F-TECH Gamer</h3>
           <p>Otimização legítima para jogos: checklist antes de jogar, passo a passo para deixar o celular pronto e ajuste de sensibilidade dentro do jogo — tudo dentro das regras, sem risco de banimento. Usa direto no navegador ou baixa e instala no celular (Android).</p>
@@ -799,6 +811,35 @@
             <a class="btn-download" href="https://github.com/ftechmuana/Loja-ftech-/releases/download/gamer-v1.0/FTECH-Gamer.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> Baixar app Android</a>
           </div>
         </div>
+      </div>
+
+      <!-- Aplicativos recomendados: apps de terceiros indicados pela F-TECH.
+           Cada card mostra nome do app, autor/desenvolvedor (autoria do dono do app)
+           e link oficial da Play Store. Nunca hospedar APK de terceiros aqui.
+           Modelo de card para quando houver um app recomendado:
+           <article class="app rec-card">
+             <span class="app-icon">[ícone do app]</span>
+             <h3>Nome do app</h3>
+             <p class="rec-author">Autor/desenvolvedor: <strong>nome do autor</strong></p>
+             <p>Descrição curta do app.</p>
+             <a class="rec-link" href="[link oficial da Play Store]" target="_blank" rel="noopener">Ver na Play Store</a>
+           </article> -->
+      <div class="recommended">
+        <div class="recommended-head">
+          <h3>Aplicativos <span class="red">recomendados</span></h3>
+          <p>Apps de outros desenvolvedores indicados pela F-TECH. Cada recomendação mostra o nome do app, quem é o autor/desenvolvedor e o link oficial na Play Store — o download é sempre pela loja oficial.</p>
+        </div>
+        <div class="rec-grid">
+          <div class="app rec-empty">
+            <span class="plus" aria-hidden="true">+</span>
+            <h4>Em breve</h4>
+            <p>Nenhum aplicativo recomendado por enquanto. Quando a F-TECH indicar um app de outro desenvolvedor, ele aparece aqui com o nome do app, o autor e o link oficial da Play Store.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="apps-subhead">Canais <span class="red">da loja</span></h3>
+      <div class="social-grid">
         <a class="app app-wa" href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">
           <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.6c.3 2.3 4.3 6.3 6.6 6.6l1.5-1.5 2.6 1.3c-.3 1.5-1.6 2.4-3.1 2.2C11.5 16.6 7.4 12.5 6.8 7.6 6.6 6.1 7.5 4.8 9 4.5l1.3 2.6-1.5 1.5Z" fill="currentColor" stroke="none"/></svg></span>
           <h3>WhatsApp</h3>
@@ -885,6 +926,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#garantia">Garantia</a>
       <a href="#dicas">Dicas</a>
+      <a href="#links">Aplicativos</a>
       <a href="https://www.instagram.com/ftech_assistencia_tecnica" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@fabriciomartins96" target="_blank" rel="noopener">TikTok</a>
       <a href="https://wa.me/message/YNGXLYKNBFLLF1" target="_blank" rel="noopener">WhatsApp</a>
