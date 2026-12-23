@@ -1,0 +1,32 @@
+{
+  "apps": [
+    {
+      "nome": "CalibraFácil F-TECH",
+      "package": "br.com.ftechmuana.calibrafacil",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/calibrafacil-v1.1/CalibraFacil-FTECH.apk",
+      "versionCode": 2,
+      "versionName": "1.1"
+    },
+    {
+      "nome": "F-TECH Gamer",
+      "package": "br.com.ftechmuana.ftechgamer",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/gamer-v1.1/FTECH-Gamer.apk",
+      "versionCode": 2,
+      "versionName": "1.1"
+    },
+    {
+      "nome": "F-TECH Rádio",
+      "package": "br.com.ftechmuana.radio",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/radio-v1.2/FTECH-Radio.apk",
+      "versionCode": 3,
+      "versionName": "1.2"
+    },
+    {
+      "nome": "Brutus Limpador",
+      "package": "br.com.ftechmuana.brutuslimpador",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/brutus-v1.1/BrutusLimpador.apk",
+      "versionCode": 2,
+      "versionName": "1.1"
+    }
+  ]
+}
