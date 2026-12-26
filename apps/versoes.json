@@ -52,9 +52,9 @@
     {
       "nome": "FABMA Negócios",
       "package": "br.com.ftechmuana.fabmanegocios",
-      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.0/FABMA-Negocios.apk",
-      "versionCode": 1,
-      "versionName": "1.0"
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.1/FABMA-Negocios.apk",
+      "versionCode": 2,
+      "versionName": "1.1"
     }
   ]
 }
