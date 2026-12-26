@@ -48,6 +48,13 @@
       "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-v1.7/FABMA.apk",
       "versionCode": 8,
       "versionName": "1.7"
+    },
+    {
+      "nome": "FABMA Negócios",
+      "package": "br.com.ftechmuana.fabmanegocios",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.0/FABMA-Negocios.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
     }
   ]
 }
