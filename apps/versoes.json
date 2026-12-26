@@ -34,6 +34,13 @@
       "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/camera-v1.0/FTECH-Camera.apk",
       "versionCode": 1,
       "versionName": "1.0"
+    },
+    {
+      "nome": "F-TECH Filmes",
+      "package": "br.com.ftechmuana.filmes",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/filmes-v1.0/FTECH-Filmes.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
     }
   ]
 }
