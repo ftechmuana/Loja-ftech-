@@ -41,6 +41,13 @@
       "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/filmes-v1.0/FTECH-Filmes.apk",
       "versionCode": 1,
       "versionName": "1.0"
+    },
+    {
+      "nome": "F-TECH Orçamento e Estoque",
+      "package": "br.com.ftechmuana.orcamentoestoque",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/orcamento-estoque-v1.0/FTECH-Orcamento-Estoque.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
     }
   ]
 }
