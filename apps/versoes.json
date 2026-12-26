@@ -55,6 +55,20 @@
       "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.3/FABMA-Negocios.apk",
       "versionCode": 4,
       "versionName": "1.3"
+    },
+    {
+      "nome": "FABMA Crediário",
+      "package": "br.com.ftechmuana.fabmacrediario",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-crediario-v1.0/FABMA-Crediario.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
+    },
+    {
+      "nome": "FABMA Trava",
+      "package": "br.com.ftechmuana.fabmatrava",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-trava-v1.0/FABMA-Trava.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
     }
   ]
 }
