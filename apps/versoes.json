@@ -27,6 +27,13 @@
       "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/brutus-v1.1/BrutusLimpador.apk",
       "versionCode": 2,
       "versionName": "1.1"
+    },
+    {
+      "nome": "F-TECH Câmera",
+      "package": "br.com.ftechmuana.camera",
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/camera-v1.0/FTECH-Camera.apk",
+      "versionCode": 1,
+      "versionName": "1.0"
     }
   ]
 }
