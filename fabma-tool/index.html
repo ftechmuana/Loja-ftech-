@@ -396,13 +396,13 @@ function contaDono() {
   return !!user && String(user.email || "").trim().toLowerCase() === DONO;
 }
 function proAtivo() {
-  if (contaDono()) return { ativo: true, texto: "👑 Conta do dono — Pro vitalício liberado" };
+  if (contaDono()) return { ativo: true, texto: "👑 Conta do dono — Pro liberado" };
   if (licenca.token && licencaVerificado && licencaVerificado.valido) {
     return {
       ativo: true,
       texto: licencaVerificado.plano === "vitalicio"
         ? "👑 Pro vitalício ativo"
-        : "👑 Pro mensal ativo até " + dataCurta(licencaVerificado.validadeMs)
+        : "👑 Pro " + licencaVerificado.plano + " ativo até " + dataCurta(licencaVerificado.validadeMs)
     };
   }
   return { ativo: false, texto: "" };
@@ -508,11 +508,11 @@ async function verificarCodigo(codigo) {
   }
   const plano = campos[3];
   const validadeMs = Number(campos[5]) === 0 ? 0 : Number(campos[5]) * 1000;
-  if (plano !== "mensal" && plano !== "vitalicio") {
+  if (plano !== "mensal" && plano !== "trimestral" && plano !== "anual" && plano !== "vitalicio") {
     throw new Error("Plano desconhecido nesse código. Pede um código novo.");
   }
-  if (plano === "mensal" && validadeMs <= Date.now()) {
-    throw new Error("Esse código mensal já venceu. Renova pelo WhatsApp da F-TECH pra receber um novo.");
+  if (plano !== "vitalicio" && validadeMs <= Date.now()) {
+    throw new Error("Esse código já venceu. Renova pelo WhatsApp da F-TECH pra receber um novo.");
   }
   return { valido: true, plano: plano, validadeMs: validadeMs };
 }
@@ -548,8 +548,10 @@ async function ativarCodigo() {
 }
 function assinarWhatsApp(plano) {
   const nomePlano = plano === "vitalicio"
-    ? "Pro vitalício de R$ 290,00 (pagamento único)"
-    : "Pro mensal de R$ 29,90/mês";
+    ? "Pro vitalício de R$ 800,00 (pagamento único)"
+    : plano === "trimestral"
+      ? "Pro trimestral de R$ 269,90 (3 meses)"
+      : "Pro mensal de R$ 99,90/mês";
   const mensagem = "Olá, F-TECH! Quero assinar o FABMA TOOL no plano " + nomePlano +
     ", pago pelo Pix. Minha conta Google do aplicativo é: " + (user ? user.email : "");
   if (navigator.clipboard) navigator.clipboard.writeText(mensagem).catch(() => {});
@@ -591,7 +593,7 @@ function renderEntrada() {
     '☁️ Tudo na nuvem, na tua conta Google</div>' +
     (erroLogin ? '<div class="banner erro">' + esc(erroLogin) + '</div>' : '') +
     '<button class="primary" style="width:100%;padding:16px;font-size:17px" onclick="entrar()">Entrar com conta Google</button>' +
-    '<p class="sub" style="margin-top:16px">🎁 7 dias grátis · Depois Pro R$ 29,90/mês ou R$ 290,00 vitalício<br>ftechmuana.com.br</p>' +
+    '<p class="sub" style="margin-top:16px">🎁 7 dias grátis · Depois Pro mensal R$ 99,90, trimestral R$ 269,90 ou vitalício R$ 800,00<br>ftechmuana.com.br</p>' +
     avisoTravaHtml() +
     '</div></div>';
 }
@@ -1420,12 +1422,14 @@ function htmlPro(encerrado) {
       ? "Foram 7 dias com tudo liberado. Pra continuar usando o crediário, escolhe um plano. Tuas vendas continuam guardadas na nuvem, nada foi apagado."
       : esc(textoStatusPlano()) + ". Planos pra quando o teste acabar (o teste é de 7 dias com tudo liberado):") + '</p>' +
     '<div class="grid2">' +
-    cartaoPlanoHtml("mensal", "Pro Mensal", "R$ 29,90", "/mês",
+    cartaoPlanoHtml("mensal", "Pro Mensal", "R$ 99,90", "/mês",
       "Paga mês a mês pelo Pix, sem compromisso. Cancela quando quiser, é só não renovar.") +
-    cartaoPlanoHtml("vitalicio", "Pro Vitalício", "R$ 290,00", " uma vez",
+    cartaoPlanoHtml("trimestral", "Pro Trimestral", "R$ 269,90", " /3 meses",
+      "Três meses pelo Pix, sai mais barato que pagar mês a mês.") +
+    cartaoPlanoHtml("vitalicio", "Pro Vitalício", "R$ 800,00", " uma vez",
       "Paga uma vez pelo Pix e usa pra sempre, sem mensalidade. Melhor custo-benefício.") +
     '</div>' +
-    '<div class="card"><div class="venda-nome">Tudo liberado nos dois planos:</div>' +
+    '<div class="card"><div class="venda-nome">Tudo liberado em todos os planos:</div>' +
     '<p class="sub" style="margin:10px 0 0;line-height:1.9">' + beneficios.join("<br>") + '</p></div>' +
     '<div class="acoes"><button class="verde" onclick="assinarWhatsApp(planoSelecionado)">💬 Assinar pelo WhatsApp (Pix)</button></div>' +
     '<p class="sub">Pagamento via Pix combinado no WhatsApp da F-TECH. Depois de pagar, tu recebe um código de ativação ' +

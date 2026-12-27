@@ -1,8 +1,8 @@
 {
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "br.com.ftechmuana.fabmacrediario/br.com.ftechmuana.fabmacrediario.trava.AdminReceiver",
-  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-tool-v1.3/FABMA-TOOL.apk",
-  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_CHECKSUM": "b9Vxjx7kAKrlZePEuOMDaAUe-yiqqqEzNcotPILvgBE",
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-tool-v1.4/FABMA-TOOL.apk",
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_CHECKSUM": "BYKcCObNYqo0-PneUv26xYIheUM4KNTj4R89NS3DsCQ",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "U3n9JhcTrOmH4717dbK7pf773aIE17_8XZUmt0MJVro",
   "android.app.extra.PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED": true,
-  "versao": "1.3"
+  "versao": "1.4"
 }
