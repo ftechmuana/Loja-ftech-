@@ -59,9 +59,9 @@ th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);vertica
 const FIREBASE_CONFIG={apiKey:"AIzaSyDa6ystA1VZNkxq9tmZI_Hp_5mE4eqlnXs",authDomain:"f-tech-orcamento-e-estoque.firebaseapp.com",projectId:"f-tech-orcamento-e-estoque",appId:"1:572583006569:web:fabma-negocios-windows"};
 const DONO="fabriciomartins8405@gmail.com";
 const CHAVE_PUBLICA="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETD2he8pr3wOoISZg01WETZyVqYSyc85432gIocU7SAu+diYdpi2kYR6piFeoaYj9wCZUo5A60ALwyjQI72mD1g==";
-const COLECOES=["produtos","movimentacoes","orcamentos","servicos","gastos","receber","pagar","ordens","agenda","vendas","aparelhos"];
+const COLECOES=["produtos","movimentacoes","orcamentos","servicos","gastos","receber","pagar","ordens","promissorias","agenda","vendas","aparelhos"];
 const SEGMENTOS=[["roupas","👗 Roupas"],["sapatos","👟 Sapatos"],["joias","💍 Joias e bijuterias"],["perfumes","🌸 Perfumes e cosméticos"],["motos","🏍️ Motos"],["carros","🚗 Carros"],["autopecas","⚙️ Autopeças"],["lavajato","🚿 Lava jato"],["oficina","🔧 Oficina mecânica"],["assistencia","📱 Assistência técnica"],["lanchonete","🍔 Lanchonete"],["barbearia","💈 Barbearia / salão"],["mercado","🛒 Mercado"],["outro","✏️ Outro"]];
-const NECESSIDADES=[["estoque","📦 Controlar estoque"],["caixa","💵 Vender no caixa"],["orcamento","🧾 Orçamento / OS"],["agenda","📅 Agenda"],["cardapio","📖 Cardápio / catálogo"],["contas","🤝 Quem me deve / eu devo"],["gastos","💸 Gastos do dia a dia"]];
+const NECESSIDADES=[["estoque","📦 Controlar estoque"],["caixa","💵 Vender no caixa"],["orcamento","🧾 Orçamento / OS"],["agenda","📅 Agenda"],["cardapio","📖 Cardápio / catálogo"],["contas","🤝 Quem me deve / eu devo"],["promissoria","📝 Vendo fiado / promissória (marreteiro)"],["gastos","💸 Gastos do dia a dia"]];
 const CATEGORIAS={roupas:["Camisetas","Calças","Vestidos","Blusas","P","M","G","GG","Troca/devolução","Outros"],sapatos:["Masculino","Feminino","Infantil","Tênis","Sandálias","33","34","35","36","37","38","39","40","41","42","43","44","45","Outros"],joias:["Ouro","Prata","Folheado","Bijuteria","Anéis","Colares","Brincos","Com garantia","Outros"],perfumes:["Perfumes","Colônias","Cremes","Maquiagem","50 ml","100 ml","200 ml","Perto de vencer","Outros"],motos:["Peças de moto","Pneus","Óleo e fluidos","Capacetes","Baterias","Outros"],carros:["Peças de carro","Pneus","Óleo e fluidos","Baterias","Acessórios","Outros"],autopecas:["Motor","Freios","Suspensão","Elétrica","Filtros","Pneus","Outros"],lavajato:["Produtos de lavagem","Ceras e polimento","Aromatizantes","Outros"],oficina:["Peças","Óleo e fluidos","Pneus","Baterias","Ferramentas","Outros"],assistencia:["Telas","Baterias","Conectores","Tampas","Acessórios","Chips","Aparelhos","Outros"],lanchonete:["Lanches","Pizzas","Bebidas","Sobremesas","Ingredientes","Outros"],barbearia:["Produtos de cabelo","Barba","Esmaltes","Cosméticos","Outros"],mercado:["Alimentos","Bebidas","Limpeza","Higiene","Frios","Perto de vencer","Outros"],outro:["Produtos","Serviços","Acessórios","Outros"]};
 const TEMAS=[["vermelho","Preto e vermelho FABMA"],["masculino","Masculino — preto e azul"],["grafite_verde","Masculino — grafite e verde"],["feminino","🌸 Rosa — preto e rosa"],["rosa_claro","🤍 Rosa claro"],["vinho_dourado","🍷 Vinho e dourado"]];
 let user=null,db=null,dados={},config={id:"geral"},licenca={},tela="inicio",carregando=true,erroLogin="";
@@ -199,7 +199,7 @@ function telaLimite(){
   <button onclick="firebase.auth().signOut()">Sair da conta</button></div></div>`;
 }
 async function removerAparelho(id){await excluir("aparelhos",id);dados._limiteAparelhos=false;await registrarAparelho();render()}
-const MENUS=[["inicio","⌂ Início"],["estoque","▦ Estoque"],["orcamentos","🧾 Orçamentos"],["ordens","🛠️ Ordens de serviço"],["financeiro","💰 Financeiro"],["fabma","🎤 FABMA IA"],["config","⚙️ Configurações"],["pro","👑 Plano Pro"]];
+const MENUS=[["inicio","⌂ Início"],["estoque","▦ Estoque"],["orcamentos","🧾 Orçamentos"],["ordens","🛠️ Ordens de serviço"],["promissorias","📝 Promissórias"],["financeiro","💰 Financeiro"],["fabma","🎤 FABMA IA"],["config","⚙️ Configurações"],["pro","👑 Plano Pro"]];
 function renderApp(){
   if(q&&!config.segmentos)aplicarQuestionario();
   let pro=proAtivo();
@@ -209,7 +209,7 @@ function renderApp(){
     <button style="width:100%;margin-top:16px" onclick="firebase.auth().signOut()">Sair da conta</button>
     <p class="sub" style="font-size:12px;margin-top:14px">☁️ Dados salvos na nuvem<br>ftechmuana.com.br</p></aside>
   <main>${!pro.ativo&&acessoLiberado()?`<div class="banner">🎁 Teste grátis: faltam ${diasTeste()} dia(s) — toca em Plano Pro pra assinar</div>`:""}
-  ${{inicio:telaInicio,estoque:telaEstoque,orcamentos:telaOrcamentos,ordens:telaOrdens,financeiro:telaFinanceiro,fabma:telaFabma,config:telaConfig,pro:telaPro}[tela]()}</main></div>`;
+  ${{inicio:telaInicio,estoque:telaEstoque,orcamentos:telaOrcamentos,ordens:telaOrdens,promissorias:telaPromissorias,financeiro:telaFinanceiro,fabma:telaFabma,config:telaConfig,pro:telaPro}[tela]()}</main></div>`;
 }
 function telaInicio(){
   let prods=colecao("produtos"),estoque=prods.reduce((s,p)=>s+(Number(p.qtd)||0),0),custo=prods.reduce((s,p)=>s+(Number(p.qtd)||0)*(Number(p.custo)||0),0),venda=prods.reduce((s,p)=>s+(Number(p.qtd)||0)*(Number(p.preco)||0),0);
@@ -395,6 +395,123 @@ function imprimirOS(id){
   <p><b>Garantia:</b> ${o.garantiaMeses||0} mês(es)${fim?" — até "+fim:""}</p><p>${esc(o.obs||"")}</p>
   <p>${esc(config.rodapeDocumento||"Obrigado pela preferência!")}</p>`);
 }
+function statusProm(p){let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));if(resta<=0.005&&(Number(p.valor)||0)>0)return"PAGA";let venc=typeof p.vencimento==="number"?p.vencimento:Date.parse(p.vencimento||"");let hojeMs=new Date();hojeMs.setHours(0,0,0,0);return venc&&venc<hojeMs.getTime()?"ATRASADA":"EM DIA"}
+function dataProm(v){let ms=typeof v==="number"?v:Date.parse(v||"");return ms?new Date(ms).toLocaleDateString("pt-BR"):"—"}
+function extensoProm(valor){let centavosTotal=Math.round(Math.abs(Number(valor)||0)*100),reais=Math.floor(centavosTotal/100),cent=centavosTotal%100;const U=["","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"],D=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"],C=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];function ate999(n){if(!n)return"";if(n===100)return"cem";let s=C[Math.floor(n/100)],r=n%100;if(r){if(s)s+=" e ";s+=r<20?U[r]:D[Math.floor(r/10)]+(r%10?" e "+U[r%10]:"")}return s}function inteiro(n){if(!n)return"zero";let escalas=["","mil","milhão","bilhão"],plural=["","mil","milhões","bilhões"],partes=[],e=0;while(n>0){let g=n%1000;if(g)partes.unshift(e===1&&g===1?"mil":ate999(g)+(e?" "+(g===1?escalas[e]:plural[e]):""));n=Math.floor(n/1000);e++}return partes.join(" e ")}let s="";if(reais)s+=inteiro(reais)+(reais===1?" real":" reais");if(cent){if(s)s+=" e ";s+=inteiro(cent)+(cent===1?" centavo":" centavos")}if(!s)s="zero reais";return s.charAt(0).toUpperCase()+s.slice(1)}
+function telaPromissorias(){
+  let lista=colecao("promissorias").slice().sort((a,b)=>(a.vencimento||0)-(b.vencimento||0));
+  let total=lista.reduce((s,p)=>s+Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0)),0);
+  return `<h1>📝 Promissórias</h1><p class="sub">Pra quem vende fiado e porta a porta: promissória com assinatura desenhada e voz do cliente. Total a receber: <b>${moeda(total)}</b> (separado do Financeiro pra não contar duas vezes).</p>
+  <button class="primary" onclick="formPromissoria()">+ Nova promissória</button><div style="height:14px"></div>
+  ${tabela(["Promissória","Cliente","Vencimento","Falta","Situação","Ações"],lista.map(p=>{let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));return `<tr>
+   <td><b>${String(p.numero||"").padStart(4,"0")}</b>${p.parcelas>1?`<br><span class="sub">parcela ${p.parcela}/${p.parcelas}</span>`:""}</td>
+   <td><b>${esc(p.cliente)}</b><br><span class="sub">${esc(p.produto||"")} ${p.assinatura?"• ✍️ assinada":""} ${p.voz?"• 🎤 voz gravada":""}</span></td>
+   <td>${dataProm(p.vencimento)}</td><td><b>${moeda(resta)}</b></td>
+   <td><span class="badge">${statusProm(p)}</span></td>
+   <td><button onclick="imprimirPromissoria('${p.id}')">🖨️ PDF / Imprimir</button>
+   ${p.voz?`<button onclick="ouvirVozProm('${p.id}')">🎤 Ouvir voz</button>`:""}
+   ${resta>0?`<button onclick="pagarPromissoria('${p.id}')">💵 Pagamento</button>
+   <button onclick="cobrarPromissoria('${p.id}')">💬 Cobrar</button>`:""}
+   <button onclick="formPromissoria('${p.id}')">Editar</button>
+   <button onclick="apagarItem('promissorias','${p.id}')">Excluir</button></td></tr>`}))}`;
+}
+let assinaturaPromAtual="";
+function formPromissoria(id,prefill){
+  let p=colecao("promissorias").find(x=>x.id===id)||prefill||{};
+  assinaturaPromAtual=p.assinatura||"";
+  let venc=p.vencimento?new Date(typeof p.vencimento==="number"?p.vencimento:Date.parse(p.vencimento)).toISOString().slice(0,10):new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+  modal(`<h1>${id?"Editar promissória "+String(p.numero||"").padStart(4,"0"):"Nova promissória"}</h1>
+  <p class="sub">⚠ Assinatura e voz ajudam como prova do combinado, mas não substituem orientação jurídica. Guarda também o documento do cliente.</p>
+  <div class="row"><div>${campo("prCliente","Nome completo do cliente *",p.cliente)}</div><div>${campo("prCpf","CPF do cliente (opcional)",p.cpfCliente)}</div></div>
+  <div class="row"><div>${campo("prEndereco","Endereço do cliente",p.enderecoCliente)}</div><div>${campo("prTelefone","WhatsApp/telefone",p.telefone)}</div></div>
+  ${campo("prProduto","Produto / referente a",p.produto)}
+  <div class="row"><div>${campo("prValor","Valor total (R$) *",p.valor??0,"number",'step="0.01"')}</div>
+  ${id?"":`<div>${campo("prParcelas","Parcelas (gera uma por parcela)",1,"number",'min="1" max="60"')}</div>`}
+  <div>${campo("prVencimento","Vencimento",venc,"date")}</div><div>${campo("prCidade","Cidade de emissão",p.cidade||config.cidadeLoja||"")}</div></div>
+  <div class="row"><div>${campo("prCredor","Quem recebe (credor)",p.credor||config.nomeLoja||"")}</div><div>${campo("prCpfCredor","CPF/CNPJ de quem recebe (opcional)",p.cpfCredor||config.cpfLoja||"")}</div></div>
+  <label>✍️ Assinatura do cliente (desenha com o mouse ou o dedo)</label>
+  <canvas id="prAssinatura" width="600" height="220" style="width:100%;height:190px;background:#fff;border-radius:14px;touch-action:none;cursor:crosshair"></canvas>
+  <div class="row"><button onclick="limparAssinaturaProm()">Limpar / refazer assinatura</button></div>
+  <label>🎤 Voz do cliente</label>
+  <p class="sub">${p.voz?"✓ Voz gravada no aplicativo e salva junto da promissória. No computador dá pra ouvir; pra gravar ou regravar, usa o aplicativo do celular.":"A gravação da voz é feita no aplicativo do celular, com o cliente lendo o nome completo. No computador fica a assinatura desenhada."}</p>
+  ${p.voz?`<div class="row"><button onclick="ouvirVozProm('${p.id}')">▶ Ouvir a voz do cliente</button></div>`:""}
+  <div class="row"><button onclick="fecharModal()">Cancelar</button><button class="primary" onclick="salvarPromissoria('${id||""}')">Salvar promissória</button></div>`);
+  prepararAssinaturaProm();
+}
+function prepararAssinaturaProm(){
+  let cv=$("#prAssinatura");if(!cv)return;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,600,220);
+  if(assinaturaPromAtual){let img=new Image();img.onload=()=>ctx.drawImage(img,0,0,600,220);img.src="data:image/png;base64,"+assinaturaPromAtual}
+  ctx.strokeStyle="#16161A";ctx.lineWidth=5;ctx.lineCap="round";ctx.lineJoin="round";
+  let desenhando=false;
+  function pos(e){let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*220/r.height]}
+  cv.onpointerdown=e=>{desenhando=true;cv.setPointerCapture(e.pointerId);let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};
+  cv.onpointermove=e=>{if(!desenhando)return;let[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{desenhando=false;assinaturaPromAtual=cv.toDataURL("image/png").split(",")[1]};
+}
+function limparAssinaturaProm(){assinaturaPromAtual="";let cv=$("#prAssinatura");if(cv){let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,600,220)}}
+async function salvarPromissoria(id){
+  let cliente=$("#prCliente").value.trim();if(!cliente)return toast("Coloca o nome completo do cliente");
+  let valor=num($("#prValor").value);if(valor<=0)return toast("Coloca o valor da promissória");
+  let atual=colecao("promissorias").find(x=>x.id===id)||{};
+  let cv=$("#prAssinatura");if(cv&&assinaturaPromAtual)assinaturaPromAtual=cv.toDataURL("image/png").split(",")[1];
+  let base={...atual,cliente,cpfCliente:$("#prCpf").value.trim(),enderecoCliente:$("#prEndereco").value.trim(),telefone:$("#prTelefone").value.trim(),
+    produto:$("#prProduto").value.trim(),cidade:$("#prCidade").value.trim(),credor:$("#prCredor").value.trim(),cpfCredor:$("#prCpfCredor").value.trim(),
+    assinatura:assinaturaPromAtual,criadoEm:atual.criadoEm||Date.now()};
+  config.cidadeLoja=base.cidade;config.cpfLoja=base.cpfCredor;
+  let vencBase=new Date($("#prVencimento").value+"T12:00:00");
+  if(id){
+    await salvar("promissorias",{...base,id,valor,vencimento:vencBase.getTime()});
+    await salvarConfig();fecharModal();toast("Promissória salva ✓");render();return;
+  }
+  let parcelas=Math.max(1,Math.min(60,parseInt($("#prParcelas").value)||1));
+  let numero=Number(config.proximaPromissoria)||1;
+  let valorParcela=Math.floor(valor/parcelas*100)/100;
+  for(let i=0;i<parcelas;i++){
+    let venc=new Date(vencBase);venc.setMonth(venc.getMonth()+i);
+    await salvar("promissorias",{...base,id:uid(),numero:numero+i,
+      valor:i===parcelas-1?Math.round((valor-valorParcela*(parcelas-1))*100)/100:valorParcela,
+      pagoValor:0,parcelas,parcela:i+1,vencimento:venc.getTime()});
+  }
+  config.proximaPromissoria=numero+parcelas;await salvarConfig();
+  fecharModal();toast(parcelas>1?parcelas+" promissórias criadas ✓":"Promissória salva ✓");render();
+}
+function ouvirVozProm(id){
+  let p=colecao("promissorias").find(x=>x.id===id);
+  if(!p||!p.voz)return toast("Nenhuma voz gravada");
+  let audio=new Audio("data:audio/mp4;base64,"+p.voz);
+  audio.play().catch(()=>toast("Não consegui tocar a voz gravada"));
+}
+async function pagarPromissoria(id){
+  let p=colecao("promissorias").find(x=>x.id===id);
+  let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));
+  let recebido=num(prompt("Valor recebido (falta "+moeda(resta)+"):",String(resta).replace(".",",")));
+  if(recebido<=0)return;
+  p.pagoValor=Math.min(Number(p.valor)||0,(Number(p.pagoValor)||0)+recebido);
+  await salvar("promissorias",p);toast("Pagamento anotado ✓");render();
+}
+function cobrarPromissoria(id){
+  let p=colecao("promissorias").find(x=>x.id===id);
+  let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));
+  let texto=`Olá, ${String(p.cliente||"").trim().split(" ")[0]}! Aqui é da ${config.nomeLoja||"loja"}. Passando pra lembrar da tua promissória ${String(p.numero||"").padStart(4,"0")} de ${moeda(resta)}, com vencimento em ${dataProm(p.vencimento)}. Qualquer dúvida me chama por aqui. Obrigado!`;
+  let fone=String(p.telefone||"").replace(/\D/g,"");
+  window.open(fone?"https://wa.me/55"+fone+"?text="+encodeURIComponent(texto):"https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+}
+function imprimirPromissoria(id){
+  let p=colecao("promissorias").find(x=>x.id===id);if(!p)return;
+  let pago=Number(p.pagoValor)||0,resta=Math.max(0,(Number(p.valor)||0)-pago);
+  imprimirHTML(`${cabecalhoDocumento()}<h2>Promissória ${String(p.numero||"").padStart(4,"0")}${p.parcelas>1?" • parcela "+p.parcela+"/"+p.parcelas:""}</h2>
+  <p>${esc(p.cidade||"")}${p.cidade?", ":""}${p.criadoEm?new Date(p.criadoEm).toLocaleDateString("pt-BR"):new Date().toLocaleDateString("pt-BR")}</p>
+  <p>Pelo presente instrumento, <b>${esc(p.cliente)}</b> promete pagar a <b>${esc(p.credor||config.nomeLoja||"")}</b> a quantia de <b>${moeda(p.valor)} (${esc(extensoProm(p.valor))})</b>, com vencimento em <b>${dataProm(p.vencimento)}</b>.</p>
+  ${p.produto?`<p><b>Referente a:</b> ${esc(p.produto)}</p>`:""}
+  <h3>Valor: ${moeda(p.valor)} · Vencimento: ${dataProm(p.vencimento)}${pago?" · Já pago: "+moeda(pago)+" · Saldo restante: "+moeda(resta):""}</h3>
+  <p><b>Quem deve (emitente):</b> ${esc(p.cliente)}${p.cpfCliente?" · CPF "+esc(p.cpfCliente):""}${p.enderecoCliente?"<br>"+esc(p.enderecoCliente):""}${p.telefone?"<br>WhatsApp/telefone: "+esc(p.telefone):""}</p>
+  <p><b>Quem recebe (credor):</b> ${esc(p.credor||config.nomeLoja||"")}${p.cpfCredor?" · CPF/CNPJ "+esc(p.cpfCredor):""}</p>
+  ${p.voz?"<p>Voz do cliente confirmando a promissória gravada e guardada no aplicativo.</p>":""}
+  ${p.assinatura?`<p><b>Assinatura do cliente</b> (desenhada na tela no ato da venda):</p><img src="data:image/png;base64,${p.assinatura}" style="max-width:420px;width:100%;border-bottom:1px solid #999">`:""}
+  <p style="margin-top:34px">Assinatura manual: ________________________________________</p>
+  <p>Nome completo: ${esc(p.cliente)}</p>
+  <p>Guarda este documento: ele é a prova do combinado.</p>`);
+}
 function telaFinanceiro(){
   let mes=hoje().slice(0,7);
   let gastos=colecao("gastos").filter(g=>String(g.data||"").startsWith(mes));
@@ -482,6 +599,16 @@ async function fabmaResponder(textoOriginal){
     let limite=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
     let prox=pagar.filter(r=>r.vencimento&&r.vencimento<=limite);
     return prox.length?"Contas até "+limite+":\n"+prox.map(r=>`• ${r.vencimento} — ${r.pessoa}: ${moeda(r.valor)}`).join("\n"):"Nenhuma conta vencendo nos próximos 7 dias ✅";
+  }
+  if(/promissoria/.test(t)){
+    let mp=textoOriginal.match(/para\s+(.+?)\s+de\s+[\d.,]+/i);
+    let pessoa=mp?mp[1].trim():"";
+    let dia=(t.match(/dia\s+(\d{1,2})/)||[])[1];
+    let venc=new Date();venc.setMonth(venc.getMonth()+1);
+    if(dia){venc=new Date();venc.setDate(Math.min(Number(dia),28));venc.setHours(12,0,0,0);if(venc<Date.now())venc.setMonth(venc.getMonth()+1)}
+    tela="promissorias";render();
+    setTimeout(()=>formPromissoria("",{cliente:pessoa,valor:valor||0,vencimento:venc.getTime()}),80);
+    return "Abrindo a promissória"+(pessoa?" de "+pessoa:"")+". Confere os dados, coleta a assinatura e salva. 📝";
   }
   let m=textoOriginal.match(/^(.+?)\s+(?:me\s+)?deve\s+/i);
   if(m&&valor){let pessoa=m[1].replace(/^fabma[,\s]*/i,"").trim();
