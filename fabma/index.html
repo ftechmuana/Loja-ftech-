@@ -401,7 +401,7 @@ function extensoProm(valor){let centavosTotal=Math.round(Math.abs(Number(valor)|
 function telaPromissorias(){
   let lista=colecao("promissorias").slice().sort((a,b)=>(a.vencimento||0)-(b.vencimento||0));
   let total=lista.reduce((s,p)=>s+Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0)),0);
-  return `<h1>📝 Promissórias</h1><p class="sub">Pra quem vende fiado e porta a porta: promissória com assinatura desenhada e voz do cliente. Total a receber: <b>${moeda(total)}</b> (separado do Financeiro pra não contar duas vezes).</p>
+  return `<h1>📝 Promissórias</h1><p class="sub">Pra quem vende fiado e porta a porta: promissória com assinatura desenhada e voz do cliente. Assinatura por Voz™ — criada por Fabricio Martins, CEO da F-TECH. Total a receber: <b>${moeda(total)}</b> (separado do Financeiro pra não contar duas vezes).</p>
   <button class="primary" onclick="formPromissoria()">+ Nova promissória</button><div style="height:14px"></div>
   ${tabela(["Promissória","Cliente","Vencimento","Falta","Situação","Ações"],lista.map(p=>{let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));return `<tr>
    <td><b>${String(p.numero||"").padStart(4,"0")}</b>${p.parcelas>1?`<br><span class="sub">parcela ${p.parcela}/${p.parcelas}</span>`:""}</td>
