@@ -52,16 +52,16 @@
     {
       "nome": "FABMA Negócios",
       "package": "br.com.ftechmuana.fabmanegocios",
-      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.5/FABMA-Negocios.apk",
-      "versionCode": 6,
-      "versionName": "1.5"
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-negocios-v1.6/FABMA-Negocios.apk",
+      "versionCode": 7,
+      "versionName": "1.6"
     },
     {
       "nome": "FABMA TOOL",
       "package": "br.com.ftechmuana.fabmacrediario",
-      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-tool-v1.5/FABMA-TOOL.apk",
-      "versionCode": 6,
-      "versionName": "1.5"
+      "url": "https://github.com/ftechmuana/Loja-ftech-/releases/download/fabma-tool-v1.6/FABMA-TOOL.apk",
+      "versionCode": 7,
+      "versionName": "1.6"
     }
   ]
 }
