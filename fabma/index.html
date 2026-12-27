@@ -408,11 +408,11 @@ function telaPromissorias(){
    <td><b>${esc(p.cliente)}</b><br><span class="sub">${esc(p.produto||"")} ${p.assinatura?"• ✍️ assinada":""} ${p.voz?"• 🎤 voz gravada":""}</span></td>
    <td>${dataProm(p.vencimento)}</td><td><b>${moeda(resta)}</b></td>
    <td><span class="badge">${statusProm(p)}</span></td>
-   <td><button onclick="imprimirPromissoria('${p.id}')">🖨️ PDF / Imprimir</button>
+   <td><button onclick="imprimirPromissoria('${p.id}')">📄 PDF</button><button onclick="imprimirPromissoria('${p.id}')">🖨️ Imprimir</button>
    ${p.voz?`<button onclick="ouvirVozProm('${p.id}')">🎤 Ouvir voz</button>`:""}
-   ${resta>0?`<button onclick="pagarPromissoria('${p.id}')">💵 Pagamento</button>
-   <button onclick="cobrarPromissoria('${p.id}')">💬 Cobrar</button>`:""}
-   <button onclick="formPromissoria('${p.id}')">Editar</button>
+   ${resta>0?`<button onclick="pagarPromissoria('${p.id}')">✓ Marcar paga</button>
+   <button onclick="cobrarPromissoria('${p.id}')">💬 Cobrar no WhatsApp</button>`:""}
+   <button onclick="formPromissoria('${p.id}')">✏️ Editar</button>
    <button onclick="apagarItem('promissorias','${p.id}')">Excluir</button></td></tr>`}))}`;
 }
 let assinaturaPromAtual="";
@@ -424,7 +424,7 @@ function formPromissoria(id,prefill){
   <p class="sub">⚠ Assinatura e voz ajudam como prova do combinado, mas não substituem orientação jurídica. Guarda também o documento do cliente.</p>
   <div class="row"><div>${campo("prCliente","Nome completo do cliente *",p.cliente)}</div><div>${campo("prCpf","CPF do cliente (opcional)",p.cpfCliente)}</div></div>
   <div class="row"><div>${campo("prEndereco","Endereço do cliente",p.enderecoCliente)}</div><div>${campo("prTelefone","WhatsApp/telefone",p.telefone)}</div></div>
-  ${campo("prProduto","Produto / referente a",p.produto)}
+  ${campo("prProduto","Produto / referente a",p.produto)}${campo("prObs","Observações",p.observacoes)}
   <div class="row"><div>${campo("prValor","Valor total (R$) *",p.valor??0,"number",'step="0.01"')}</div>
   ${id?"":`<div>${campo("prParcelas","Parcelas (gera uma por parcela)",1,"number",'min="1" max="60"')}</div>`}
   <div>${campo("prVencimento","Vencimento",venc,"date")}</div><div>${campo("prCidade","Cidade de emissão",p.cidade||config.cidadeLoja||"")}</div></div>
@@ -484,8 +484,10 @@ function ouvirVozProm(id){
 async function pagarPromissoria(id){
   let p=colecao("promissorias").find(x=>x.id===id);
   let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));
-  let recebido=num(prompt("Valor recebido (falta "+moeda(resta)+"):",String(resta).replace(".",",")));
+  let recebido=num(prompt("Valor recebido — parcial ou total (falta "+moeda(resta)+"):",String(resta).replace(".",",")));
   if(recebido<=0)return;
+  let dataPag=prompt("Data do pagamento (dd/mm/aaaa):",new Date().toLocaleDateString("pt-BR"));
+  p.ultimoPagamentoEm=dataPag||"";
   p.pagoValor=Math.min(Number(p.valor)||0,(Number(p.pagoValor)||0)+recebido);
   await salvar("promissorias",p);toast("Pagamento anotado ✓");render();
 }
@@ -494,6 +496,7 @@ function cobrarPromissoria(id){
   let resta=Math.max(0,(Number(p.valor)||0)-(Number(p.pagoValor)||0));
   let texto=`Olá, ${String(p.cliente||"").trim().split(" ")[0]}! Aqui é da ${config.nomeLoja||"loja"}. Passando pra lembrar da tua promissória ${String(p.numero||"").padStart(4,"0")} de ${moeda(resta)}, com vencimento em ${dataProm(p.vencimento)}. Qualquer dúvida me chama por aqui. Obrigado!`;
   let fone=String(p.telefone||"").replace(/\D/g,"");
+  if(confirm("Abrir o PDF da promissória pra salvar e anexar na conversa do WhatsApp?\n\nOK = abre o PDF (salva como PDF e anexa no WhatsApp). Cancelar = abre só a mensagem de cobrança.")){imprimirPromissoria(p.id);toast("Salva o PDF e anexa na conversa. A mensagem de cobrança abre em seguida.");}
   window.open(fone?"https://wa.me/55"+fone+"?text="+encodeURIComponent(texto):"https://wa.me/?text="+encodeURIComponent(texto),"_blank");
 }
 function imprimirPromissoria(id){
